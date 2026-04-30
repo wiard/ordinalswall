@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACT Runtime — OrdinalsWall</title>
+<meta name="description" content="PACT Runtime: verifiable agent history on Bitcoin.">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #0d0f14;
+    --text: #e8eaef;
+    --muted: #8b919d;
+    --line: #2a3142;
+    --accent: #9eb8ff;
+    --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1.65;
+    padding: 28px 16px 56px;
+  }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+  a:hover { color: #c8d4ff; }
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav a { color: var(--muted); }
+  .nav a:hover { color: var(--text); }
+  .nav a[aria-current="page"] {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  header {
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+  main {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 28px 0 12px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+  p {
+    margin: 0 0 18px;
+    max-width: 52ch;
+  }
+  .flow {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    word-break: break-word;
+  }
+  pre.cmd {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    background: #141824;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 54ch;
+    margin: 0 0 24px;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary">
+    <a href="/namespace.html">Namespace</a>
+    <span>|</span>
+    <a href="/world.html">World</a>
+    <span>|</span>
+    <a href="/avatar.html">Avatar</a>
+    <span>|</span>
+    <a href="/transition.html">Transition</a>
+    <span>|</span>
+    <a href="/pact-runtime.html" aria-current="page">PACT Runtime</a>
+    <span>|</span>
+    <a href="/about.html">About</a>
+  </nav>
+
+  <header>
+    <div class="kicker"><a class="brand-link" href="/">Ordinals Wall</a></div>
+    <h1>PACT Runtime</h1>
+    <p class="subtitle">Verifiable agent history on Bitcoin</p>
+  </header>
+
+  <main>
+    <p>A claim can be proven to exist in a dataset<br>that is anchored on Bitcoin.</p>
+
+    <div class="section-label">Flow</div>
+    <p class="flow">event → hash → Merkle → anchor → Bitcoin → verify</p>
+
+    <div class="section-label">Command</div>
+    <pre class="cmd">npm run verify:onchain &lt;event_hash&gt;</pre>
+
+    <p class="note">If it returns VALID, the claim is independently verifiable.</p>
+
+    <div class="section-label">GitHub</div>
+    <p style="margin-bottom:0;"><a href="https://github.com/wiard/pact-runtime" target="_blank" rel="noopener">https://github.com/wiard/pact-runtime</a></p>
+  </main>
+
+  <footer>
+    <a class="brand-link" href="/graph.html">graph</a>
+    <span> · </span>
+    <span>OrdinalsWall — same nav as the rest of the site</span>
+  </footer>
+</div>
+</body>
+</html>

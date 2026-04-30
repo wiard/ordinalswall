@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Graph</title>
+<meta name="description" content="Ontology graph for PACT objects and historical predecessors.">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #777;
+    --line: #000;
+    --soft-line: #d7d7d7;
+    --bg-soft: #f6f6f6;
+    --ok: #0a7f2e;
+    --bad: #c0392b;
+    --idle: #666;
+    --accent: #16243f;
+    --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 28px 16px 48px;
+  }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.16em; }
+  .page { max-width: 820px; margin: 0 auto; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .nav a[aria-current="page"] { color: var(--text); text-decoration: none; font-weight: 600; }
+  .masthead, .footer, .namespace-card, .ungrouped-card {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead {
+    padding: 18px 0 20px;
+    margin-bottom: 26px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  h2, h3, h4 {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h3, h4 { font-size: 14px; }
+  .intro-copy, .notice, .footer-copy, .empty-note, .node-meta, .ungrouped-note, .node-badge {
+    color: var(--muted);
+  }
+  .intro-copy { margin: 0; max-width: 72ch; }
+  .notice, .empty-note, .node-meta, .ungrouped-note, .node-badge {
+    font-size: 12px;
+  }
+  .namespace-card, .ungrouped-card {
+    padding: 18px 0 20px;
+    margin-bottom: 18px;
+  }
+  .namespace-head, .world-head, .avatar-head, .transition-row, .simple-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .children {
+    margin-top: 14px;
+    padding-left: 18px;
+    border-left: 1px solid var(--soft-line);
+  }
+  .world-block, .avatar-block, .orphan-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--soft-line);
+  }
+  .avatar-block:first-child, .world-block:first-child, .orphan-block:first-child { margin-top: 0; }
+  .sat-anchor {
+    margin: 10px 0 8px;
+  }
+  .sat-kicker {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sat-link {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+    word-break: break-word;
+  }
+  .historical {
+    color: var(--muted);
+  }
+  .node-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .node-link.accepted {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .node-badge {
+    letter-spacing: 0.04em;
+  }
+  .footer {
+    padding-top: 18px;
+    margin-top: 28px;
+  }
+  .footer-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 72ch;
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 12px 36px; }
+    h1 { font-size: 23px; }
+    .children { padding-left: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary">
+    <a href="/index.html">Current</a>
+    <span>|</span>
+    <a href="/historical.html">Historical</a>
+    <span>|</span>
+    <a href="/graph.html" aria-current="page">Graph</a>
+    <span>|</span>
+    <a href="/avatar.html">Avatar</a>
+    <span>|</span>
+    <a href="/about.html">About</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="kicker">PACT ontology graph</div>
+    <h1>OrdinalsWall — Graph</h1>
+    <p class="intro-copy">
+      This page renders hierarchy, not popularity. Namespaces, worlds, avatars, and transitions are shown as a readable ontology,
+      with historical predecessors kept visible in the same structure where they can be placed safely.
+    </p>
+    <div class="notice" id="page-notice" aria-live="polite">Loading parser state…</div>
+  </header>
+
+  <main id="graph-root" aria-live="polite">
+    <noscript>
+      <section class="namespace-card">
+        <h2>JavaScript required for runtime rendering</h2>
+        <p class="empty-note">This page reads <code>/data/parser-state.json</code> and derives a text hierarchy in your browser.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-title" id="footer-title">awaiting parser-state</div>
+    <div class="footer-copy" id="footer-copy">
+      Runtime ontology view of <code>/data/parser-state.json</code>. Historical items are dimmed, not discarded.
+    </div>
+  </footer>
+</div>
+
+<script>
+  const DATA_URL = '/data/parser-state.json';
+  const MEMPOOL_API = 'https://mempool.space/api';
+  const blockDateCache = new Map();
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function linkHtml(href, label, className = '') {
+    return `<a class="node-link ${escapeHtml(className)}" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  }
+
+  function txidFromInscriptionId(inscriptionId) {
+    return String(inscriptionId || '').replace(/i\d+$/, '');
+  }
+
+  async function fetchBlockDate(block) {
+    if (!Number.isInteger(block)) return null;
+    if (blockDateCache.has(block)) return blockDateCache.get(block);
+    try {
+      const hashResponse = await fetch(`${MEMPOOL_API}/block-height/${block}`);
+      if (!hashResponse.ok) throw new Error(`hash ${hashResponse.status}`);
+      const hash = (await hashResponse.text()).trim();
+      const blockResponse = await fetch(`${MEMPOOL_API}/block/${hash}`);
+      if (!blockResponse.ok) throw new Error(`block ${blockResponse.status}`);
+      const data = await blockResponse.json();
+      const iso = new Date(data.timestamp * 1000).toISOString().slice(0, 10);
+      blockDateCache.set(block, iso);
+      return iso;
+    } catch (_) {
+      blockDateCache.set(block, null);
+      return null;
+    }
+  }
+
+  function lastModifiedLabel(raw) {
+    if (!raw) return null;
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return raw;
+    return parsed.toLocaleString('en-GB', { hour12: false });
+  }
+
+  function makeClaim({ kind, category, name, namespace, world, avatar, action, sat, inscriptionId, block, reason, subType, body }) {
+    return { kind, category, name, namespace, world, avatar, action, sat, inscriptionId, block, reason, subType, body };
+  }
+
+  function ensureNamespace(map, name) {
+    if (!map.has(name)) {
+      map.set(name, { name, claims: [], worlds: new Map(), orphanTransitions: [], orphanAvatars: [] });
+    }
+    return map.get(name);
+  }
+
+  function ensureWorld(namespaceEntry, name) {
+    if (!namespaceEntry.worlds.has(name)) {
+      namespaceEntry.worlds.set(name, { name, claims: [], avatars: new Map(), orphanTransitions: [] });
+    }
+    return namespaceEntry.worlds.get(name);
+  }
+
+  function ensureAvatar(worldEntry, name) {
+    if (!worldEntry.avatars.has(name)) {
+      worldEntry.avatars.set(name, { name, claims: [], transitions: [] });
+    }
+    return worldEntry.avatars.get(name);
+  }
+
+  function acceptedName(record, kind, fallback) {
+    if (record.name) return record.name;
+    if (kind === 'NAMESPACE' && record.ns) return record.ns;
+    if (kind === 'WORLD' && record.world) return record.world;
+    if (kind === 'AVATAR' && record.avatar) return record.avatar;
+    if (kind === 'TRANSITION' && record.action) return record.action;
+    return fallback;
+  }
+
+  function classifyHistorical(item) {
+    const body = item.body || {};
+    if (body.type === 'NAMESPACE' && (body.ns || body.name)) {
+      return makeClaim({
+        kind: 'NAMESPACE',
+        category: 'historical',
+        name: body.name || body.ns,
+        namespace: body.ns || body.name,
+        inscriptionId: item.inscription_id,
+        block: item.block,
+        reason: item.reason,
+        subType: item.sub_type,
+        body
+      });
+    }
+    if (body.type === 'WORLD' && body.ns && body.world) {
+      return makeClaim({
+        kind: 'WORLD',
+        category: 'historical',
+        name: body.name || body.world,
+        namespace: body.ns,
+        world: body.world,
+        inscriptionId: item.inscription_id,
+        block: item.block,
+        reason: item.reason,
+        subType: item.sub_type,
+        body
+      });
+    }
+    if ((body.type === 'AVATAR' || body.avatar) && (body.name || body.avatar)) {
+      return makeClaim({
+        kind: 'AVATAR',
+        category: 'historical',
+        name: body.name || body.avatar,
+        namespace: body.ns || null,
+        world: body.world || null,
+        avatar: body.avatar || body.name,
+        sat: body.data?.sat || body.sat || null,
+        inscriptionId: item.inscription_id,
+        block: item.block,
+        reason: item.reason,
+        subType: item.sub_type,
+        body
+      });
+    }
+    if (body.type === 'TRANSITION' && body.ns) {
+      const action = body.action || 'TRANSITION';
+      const number = body.data?.number ? ` ${body.data.number}` : '';
+      return makeClaim({
+        kind: 'TRANSITION',
+        category: 'historical',
+        name: `${action}${number}`.trim(),
+        namespace: body.ns,
+        world: body.world || null,
+        avatar: body.avatar || null,
+        action,
+        inscriptionId: item.inscription_id,
+        block: item.block,
+        reason: item.reason,
+        subType: item.sub_type,
+        body
+      });
+    }
+    return null;
+  }
+
+  function buildOntology(state) {
+    const namespaces = new Map();
+    const ungroupedHistorical = [];
+
+    for (const [key, record] of Object.entries(state.namespaces || {})) {
+      const claim = makeClaim({
+        kind: 'NAMESPACE',
+        category: 'accepted',
+        name: acceptedName(record, 'NAMESPACE', key),
+        namespace: record.ns || record.name || key,
+        inscriptionId: record.inscription_id || record.inscriptionId || null,
+        block: record.block || record.position?.block || null,
+        body: record
+      });
+      ensureNamespace(namespaces, claim.namespace).claims.push(claim);
+    }
+
+    for (const [key, record] of Object.entries(state.worlds || {})) {
+      const namespaceName = record.ns || 'unscoped';
+      const claim = makeClaim({
+        kind: 'WORLD',
+        category: 'accepted',
+        name: acceptedName(record, 'WORLD', key),
+        namespace: namespaceName,
+        world: record.world || record.name || key,
+        inscriptionId: record.inscription_id || record.inscriptionId || null,
+        block: record.block || record.position?.block || null,
+        body: record
+      });
+      ensureWorld(ensureNamespace(namespaces, namespaceName), claim.world).claims.push(claim);
+    }
+
+    for (const [key, record] of Object.entries(state.avatars || {})) {
+      const namespaceName = record.ns || 'unscoped';
+      const worldName = record.world || 'unscoped-world';
+      const claim = makeClaim({
+        kind: 'AVATAR',
+        category: 'accepted',
+        name: acceptedName(record, 'AVATAR', key),
+        namespace: namespaceName,
+        world: worldName,
+        avatar: record.avatar || record.name || key,
+        sat: record.data?.sat || record.sat || null,
+        inscriptionId: record.inscription_id || record.inscriptionId || null,
+        block: record.block || record.position?.block || null,
+        body: record
+      });
+      ensureAvatar(ensureWorld(ensureNamespace(namespaces, namespaceName), worldName), claim.avatar).claims.push(claim);
+    }
+
+    for (const [index, record] of (state.transitions || []).entries()) {
+      const claim = makeClaim({
+        kind: 'TRANSITION',
+        category: 'accepted',
+        name: record.action || `transition-${index}`,
+        namespace: record.ns || 'unscoped',
+        world: record.world || null,
+        avatar: record.avatar || null,
+        action: record.action || null,
+        inscriptionId: record.inscription_id || record.inscriptionId || null,
+        block: record.block || record.position?.block || null,
+        sat: record.data?.sat || record.sat || null,
+        body: record
+      });
+      const namespaceEntry = ensureNamespace(namespaces, claim.namespace);
+      if (claim.world) {
+        const worldEntry = ensureWorld(namespaceEntry, claim.world);
+        if (claim.avatar) {
+          ensureAvatar(worldEntry, claim.avatar).transitions.push(claim);
+        } else {
+          worldEntry.orphanTransitions.push(claim);
+        }
+      } else {
+        namespaceEntry.orphanTransitions.push(claim);
+      }
+    }
+
+    for (const item of (state.historical || [])) {
+      const claim = classifyHistorical(item);
+      if (!claim) {
+        ungroupedHistorical.push(item);
+        continue;
+      }
+      if (claim.kind === 'NAMESPACE') {
+        ensureNamespace(namespaces, claim.namespace).claims.push(claim);
+        continue;
+      }
+      if (claim.kind === 'WORLD') {
+        ensureWorld(ensureNamespace(namespaces, claim.namespace), claim.world).claims.push(claim);
+        continue;
+      }
+      if (claim.kind === 'AVATAR') {
+        if (!claim.namespace || !claim.world) {
+          ungroupedHistorical.push(item);
+          continue;
+        }
+        ensureAvatar(ensureWorld(ensureNamespace(namespaces, claim.namespace), claim.world), claim.avatar || claim.name).claims.push(claim);
+        continue;
+      }
+      if (claim.kind === 'TRANSITION') {
+        const namespaceEntry = ensureNamespace(namespaces, claim.namespace);
+        if (claim.world) {
+          const worldEntry = ensureWorld(namespaceEntry, claim.world);
+          if (claim.avatar) {
+            ensureAvatar(worldEntry, claim.avatar).transitions.push(claim);
+          } else {
+            worldEntry.orphanTransitions.push(claim);
+          }
+        } else {
+          namespaceEntry.orphanTransitions.push(claim);
+        }
+      }
+    }
+
+    return { namespaces, ungroupedHistorical };
+  }
+
+  function claimBadgeHtml(claim) {
+    if (claim.category !== 'historical') return '';
+    return `<span class="node-badge">historical: ${escapeHtml(claim.subType || 'historical')} · ${escapeHtml(claim.reason || 'derived')}</span>`;
+  }
+
+  function primaryClaim(claims) {
+    return claims.find((claim) => claim.category === 'accepted') || claims[0] || null;
+  }
+
+  async function blockLabel(block) {
+    if (!Number.isInteger(block)) return 'block unknown';
+    const date = await fetchBlockDate(block);
+    return `block ${block}${date ? ` · ${date}` : ''}`;
+  }
+
+  function linkOrText(claim, label) {
+    if (!claim || !claim.inscriptionId) return `<span>${escapeHtml(label)}</span>`;
+    return linkHtml(`/object.html?id=${encodeURIComponent(claim.inscriptionId)}`, label, claim.category === 'accepted' ? 'accepted' : '');
+  }
+
+  async function renderAvatar(avatarEntry) {
+    const claim = primaryClaim(avatarEntry.claims);
+    const sat = claim?.sat || null;
+    const blockLine = claim ? await blockLabel(claim.block) : 'block unknown';
+    return `
+      <div class="avatar-block ${claim?.category === 'historical' ? 'historical' : ''}">
+        <div class="avatar-head">
+          <h4>${linkOrText(claim, avatarEntry.name)}</h4>
+          ${claimBadgeHtml(claim)}
+        </div>
+        ${sat ? `<div class="sat-anchor"><div class="sat-kicker">identity sat</div><a class="sat-link" href="https://ordinals.com/sat/${encodeURIComponent(sat)}" target="_blank" rel="noopener">${escapeHtml(sat)}</a></div>` : ''}
+        <div class="node-meta">${escapeHtml(blockLine)}</div>
+        <div class="children">
+          ${avatarEntry.transitions.length ? await renderTransitions(avatarEntry.transitions) : '<div class="simple-row"><span class="node-meta">no transitions yet</span></div>'}
+        </div>
+      </div>
+    `;
+  }
+
+  async function renderTransitions(transitions) {
+    const rows = [];
+    const sorted = [...transitions].sort((a, b) => (a.block || 0) - (b.block || 0));
+    for (const claim of sorted) {
+      const blockLine = await blockLabel(claim.block);
+      rows.push(`
+        <div class="transition-row ${claim.category === 'historical' ? 'historical' : ''}">
+          ${linkOrText(claim, claim.action || claim.name || 'transition')}
+          <span class="node-meta">${escapeHtml(blockLine)}</span>
+          ${claimBadgeHtml(claim)}
+        </div>
+      `);
+    }
+    return rows.join('');
+  }
+
+  async function renderWorld(worldEntry) {
+    const claim = primaryClaim(worldEntry.claims);
+    const blockLine = claim ? await blockLabel(claim.block) : 'block unknown';
+    const avatarBlocks = [];
+    for (const avatarEntry of [...worldEntry.avatars.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+      avatarBlocks.push(await renderAvatar(avatarEntry));
+    }
+    const orphanTransitions = worldEntry.orphanTransitions.length
+      ? `
+        <div class="orphan-block historical">
+          <div class="simple-row"><span class="node-meta">orphan transitions</span></div>
+          <div class="children">${await renderTransitions(worldEntry.orphanTransitions)}</div>
+        </div>
+      `
+      : '';
+    return `
+      <div class="world-block ${claim?.category === 'historical' ? 'historical' : ''}">
+        <div class="world-head">
+          <h3>${linkOrText(claim, worldEntry.name)}</h3>
+          ${claimBadgeHtml(claim)}
+        </div>
+        <div class="node-meta">${escapeHtml(blockLine)}</div>
+        <div class="children">
+          ${avatarBlocks.length ? avatarBlocks.join('') : '<div class="simple-row"><span class="node-meta">no avatars yet</span></div>'}
+          ${orphanTransitions}
+        </div>
+      </div>
+    `;
+  }
+
+  async function renderNamespace(namespaceEntry) {
+    const claim = primaryClaim(namespaceEntry.claims);
+    const worldBlocks = [];
+    for (const worldEntry of [...namespaceEntry.worlds.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+      worldBlocks.push(await renderWorld(worldEntry));
+    }
+    const namespaceOrphans = namespaceEntry.orphanTransitions.length
+      ? `
+        <div class="orphan-block historical">
+          <div class="simple-row"><span class="node-meta">orphan transitions</span></div>
+          <div class="children">${await renderTransitions(namespaceEntry.orphanTransitions)}</div>
+        </div>
+      `
+      : '';
+    return `
+      <section class="namespace-card ${claim?.category === 'historical' ? 'historical' : ''}">
+        <div class="namespace-head">
+          <h2>${linkOrText(claim, namespaceEntry.name)}</h2>
+          ${claimBadgeHtml(claim)}
+        </div>
+        <div class="children">
+          ${worldBlocks.length ? worldBlocks.join('') : '<div class="simple-row"><span class="node-meta">no worlds yet</span></div>'}
+          ${namespaceOrphans}
+        </div>
+      </section>
+    `;
+  }
+
+  async function renderGraph(state, lastModified) {
+    const { namespaces, ungroupedHistorical } = buildOntology(state);
+    const root = document.getElementById('graph-root');
+    const notice = document.getElementById('page-notice');
+    const footerTitle = document.getElementById('footer-title');
+    const footerCopy = document.getElementById('footer-copy');
+    notice.textContent = '';
+
+    const namespaceSections = [];
+    for (const namespaceEntry of [...namespaces.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+      namespaceSections.push(await renderNamespace(namespaceEntry));
+    }
+
+    let ungroupedSection = '';
+    if (ungroupedHistorical.length) {
+      const rows = ungroupedHistorical.map((item) => `
+        <div class="transition-row historical">
+          <a class="node-link" href="/object.html?id=${encodeURIComponent(item.inscription_id)}">${escapeHtml(item.inscription_id)}</a>
+          <span class="node-meta">block ${escapeHtml(item.block || 'unknown')} · ${escapeHtml(item.sub_type || 'historical')} · ${escapeHtml(item.reason || 'derived')}</span>
+        </div>
+      `).join('');
+      ungroupedSection = `
+        <section class="ungrouped-card historical">
+          <h2>ungrouped historical</h2>
+          <p class="ungrouped-note">These historical objects do not expose enough explicit namespace/world/avatar structure to place safely in the ontology.</p>
+          <div class="children">${rows}</div>
+        </section>
+      `;
+    }
+
+    root.innerHTML = `${namespaceSections.join('')}${ungroupedSection}`;
+    footerTitle.textContent = `indexed blocks ${state.indexed_from ?? '—'} → ${state.indexed_through ?? '—'}`;
+    footerCopy.innerHTML = `Runtime ontology view of <code>${escapeHtml(DATA_URL)}</code> · namespaces ${escapeHtml(namespaces.size)} · ungrouped historical ${escapeHtml(ungroupedHistorical.length)} · parser-state ${escapeHtml(lastModified || 'mtime unavailable')}`;
+  }
+
+  async function main() {
+    const notice = document.getElementById('page-notice');
+    try {
+      const response = await fetch(DATA_URL, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const state = await response.json();
+      await renderGraph(state, lastModifiedLabel(response.headers.get('Last-Modified')));
+    } catch (error) {
+      notice.textContent = `graph unavailable · ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+
+  main();
+</script>
+</body>
+</html>

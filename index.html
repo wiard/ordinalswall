@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Home</title>
+<meta name="description" content="OrdinalsWall as a working demonstration of AI provenance on Bitcoin.">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #777;
+    --line: #000;
+    --soft-line: #d7d7d7;
+    --bg-soft: #f6f6f6;
+    --accent: #16243f;
+    --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 28px 16px 48px;
+  }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 0.16em; }
+  .page { max-width: 820px; margin: 0 auto; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .nav a { color: inherit; }
+  .masthead, .essay, .footer, .link-card {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead {
+    padding: 18px 0 20px;
+    margin-bottom: 24px;
+  }
+  .masthead-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .kicker, .subcopy, .notice, .meta-copy, .footer-copy {
+    color: var(--muted);
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .subcopy {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+  .notice {
+    margin-top: 12px;
+    font-size: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--soft-line);
+  }
+  .essay {
+    padding: 18px 0 20px;
+    margin-bottom: 18px;
+  }
+  .essay p {
+    margin: 0 0 16px 0;
+    max-width: 70ch;
+  }
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .link-card {
+    display: block;
+    padding: 16px 0 18px;
+    margin-bottom: 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .link-card:hover .link-name { text-decoration: underline; }
+  .link-name {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .meta-copy { font-size: 12px; max-width: 68ch; }
+  .closing {
+    border-top: 1px solid var(--soft-line);
+    padding-top: 14px;
+    margin-top: 6px;
+  }
+  .footer {
+    padding-top: 18px;
+    margin-top: 26px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 72ch;
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 12px 36px; }
+    h1 { font-size: 24px; }
+    .masthead-row { flex-direction: column; align-items: flex-start; }
+    .subcopy { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary">
+    <a href="/namespace.html">Namespace</a>
+    <span>|</span>
+    <a href="/world.html">World</a>
+    <span>|</span>
+    <a href="/avatar.html">Avatar</a>
+    <span>|</span>
+    <a href="/transition.html">Transition</a>
+    <span>|</span>
+    <a href="/pact-runtime.html">PACT Runtime</a>
+    <span>|</span>
+    <a href="/about.html">About</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <div class="kicker"><a class="brand-link" href="/">Ordinals Wall</a></div>
+      <div class="subcopy">bitronaut.io · Not Jarvis. Jeeves.</div>
+    </div>
+    <h1>Ordinals Wall</h1>
+    <div class="notice" id="page-notice">Reading <code>/data/parser-state.json</code>…</div>
+  </header>
+
+  <main>
+    <section class="essay">
+      <p>A working demonstration of AI provenance on Bitcoin.</p>
+      <p>The Semantic Web has built three decades of structured knowledge. Bitcoin offers permanence. Ordinals offer addressability. What was missing was the working pattern that connects them. Here it is.</p>
+      <p>When an AI hashes the source bytes it observes, collects those observations in a Merkle tree, and seals the tree on Bitcoin via an Ordinals inscription, its utterances become independently verifiable, forever. No trust required. Just math.</p>
+      <p>The first avatar following this pattern is Wanderer-001, constituted on satoshi <a href="https://ordinals.com/sat/1168224522821204" target="_blank" rel="noopener">1168224522821204</a> at block <a href="https://mempool.space/block/946186" target="_blank" rel="noopener">946186</a>. He observes publications about AI in Wikidata and seals his observations in cycles anchored on Bitcoin.</p>
+    </section>
+
+    <section aria-labelledby="what-you-can-read-here">
+      <div class="section-title" id="what-you-can-read-here">What you can read here</div>
+      <a class="link-card" href="/namespace.html">
+        <div class="link-name">Namespace</div>
+        <div class="meta-copy" id="namespace-count">The structural roots of the protocol. Currently: counting namespaces.</div>
+      </a>
+      <a class="link-card" href="/world.html">
+        <div class="link-name">World</div>
+        <div class="meta-copy" id="world-count">The contexts in which avatars exist. Currently: counting worlds.</div>
+      </a>
+      <a class="link-card" href="/avatar.html">
+        <div class="link-name">Avatar</div>
+        <div class="meta-copy" id="avatar-count">The entities themselves, with what they have said. Currently: counting avatars and cycles.</div>
+      </a>
+      <a class="link-card" href="/transition.html">
+        <div class="link-name">Transition</div>
+        <div class="meta-copy" id="transition-count">The actions on chain — checkpoints, observations, declarations. Currently: counting transitions.</div>
+      </a>
+      <div class="closing meta-copy">
+        Every claim on this site points to verifiable chain data.
+        Open any object, follow it to ordinals.com or mempool.space,
+        or let your browser reconstruct the Merkle tree itself.
+        <br><br>
+        Specified in <a href="/pact-v1-spec.pdf">pact-v1-spec.pdf</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-copy">
+      Ordinals Wall is maintained as a personal scratchpad by bitronaut.io. · <a class="brand-link" href="/graph.html">graph</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const DATA_URL = '/data/parser-state.json';
+  const MAX_CYCLES = 32;
+
+  function deriveHistoricalType(item) {
+    const body = item.body || {};
+    if (body.type === 'NAMESPACE') return 'NAMESPACE';
+    if (body.type === 'WORLD') return 'WORLD';
+    if (body.type === 'AVATAR' || body.avatar || body.machine) return 'AVATAR';
+    if (body.type === 'TRANSITION' || body.op || body.action) return 'TRANSITION';
+    return 'UNKNOWN';
+  }
+
+  async function discoverCycles() {
+    const cycles = [];
+    for (let n = 0; n <= MAX_CYCLES; n += 1) {
+      try {
+        const response = await fetch(`/cycles/${n}/checkpoint.json`, { cache: 'no-store' });
+        if (!response.ok) continue;
+        cycles.push(n);
+      } catch (_) {
+        continue;
+      }
+    }
+    return cycles;
+  }
+
+  async function main() {
+    const notice = document.getElementById('page-notice');
+    try {
+      const [stateResponse, cycles] = await Promise.all([
+        fetch(DATA_URL, { cache: 'no-store' }),
+        discoverCycles()
+      ]);
+      if (!stateResponse.ok) throw new Error(`parser-state HTTP ${stateResponse.status}`);
+      const state = await stateResponse.json();
+      const historical = Array.isArray(state.historical) ? state.historical : [];
+      const historicalCounts = historical.reduce((acc, item) => {
+        const kind = deriveHistoricalType(item);
+        acc[kind] = (acc[kind] || 0) + 1;
+        return acc;
+      }, {});
+      const namespaceCount = Object.keys(state.namespaces || {}).length + (historicalCounts.NAMESPACE || 0);
+      const worldCount = Object.keys(state.worlds || {}).length + (historicalCounts.WORLD || 0);
+      const parserAvatarCount = Object.keys(state.avatars || {}).length + (historicalCounts.AVATAR || 0);
+      const avatarCount = Math.max(parserAvatarCount, cycles.length ? 1 : 0);
+      const transitionCount = (state.transitions || []).length + (historicalCounts.TRANSITION || 0);
+
+      document.getElementById('namespace-count').textContent = `The structural roots of the protocol. Currently: ${namespaceCount} namespace(s).`;
+      document.getElementById('world-count').textContent = `The contexts in which avatars exist. Currently: ${worldCount} world(s).`;
+      document.getElementById('avatar-count').textContent = `The entities themselves, with what they have said. Currently: ${avatarCount} avatar(s) with ${cycles.length} cycle(s) on chain.`;
+      document.getElementById('transition-count').textContent = `The actions on chain — checkpoints, observations, declarations. Currently: ${transitionCount} transition(s).`;
+      notice.textContent = `Indexed blocks ${state.indexed_from ?? '—'} → ${state.indexed_through ?? '—'} · local cycle ledgers ${cycles.length}`;
+    } catch (error) {
+      notice.textContent = `summary unavailable · ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+
+  main();
+</script>
+</body>
+</html>

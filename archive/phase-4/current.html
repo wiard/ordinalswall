@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Current</title>
+<meta name="description" content="Current PACT v1 objects visible to the parser.">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #777;
+    --line: #000;
+    --soft-line: #d7d7d7;
+    --bg-soft: #f6f6f6;
+    --ok: #0a7f2e;
+    --bad: #c0392b;
+    --idle: #666;
+    --accent: #16243f;
+    --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 28px 16px 48px;
+  }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.16em; }
+  .page { max-width: 820px; margin: 0 auto; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .nav a[aria-current="page"] { color: var(--text); text-decoration: none; font-weight: 600; }
+  .masthead, .footer, .object-card {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead {
+    padding: 18px 0 20px;
+    margin-bottom: 26px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .subhead, .intro-copy, .notice, .empty-note, .footer-copy, .meta-label, .detail-note {
+    color: var(--muted);
+  }
+  .intro-copy { margin: 0; max-width: 72ch; }
+  .notice, .empty-note { font-size: 12px; margin-top: 8px; }
+  .empty-state {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0 20px;
+    margin-bottom: 18px;
+  }
+  .object-card {
+    padding: 18px 0 20px;
+    margin-bottom: 18px;
+  }
+  .sat-anchor {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--soft-line);
+  }
+  .sat-kicker {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sat-link {
+    display: inline-block;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+    word-break: break-word;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .card-type {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+  .card-subline, .detail-note {
+    font-size: 12px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 16px 0 14px;
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+  }
+  .meta-section-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 2px;
+  }
+  .meta-value { min-width: 0; }
+  .meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  pre {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--soft-line);
+    background: var(--bg-soft);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .footer {
+    padding-top: 18px;
+    margin-top: 28px;
+  }
+  .footer-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 72ch;
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 12px 36px; }
+    h1 { font-size: 23px; }
+    .card-head { flex-direction: column; align-items: stretch; }
+    .meta-grid { grid-template-columns: 1fr; gap: 4px 0; }
+    .meta-label { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary">
+    <a href="/index.html" aria-current="page">Current</a>
+    <span>|</span>
+    <a href="/historical.html">Historical</a>
+    <span>|</span>
+    <a href="/graph.html">Graph</a>
+    <span>|</span>
+    <a href="/avatar.html">Avatar</a>
+    <span>|</span>
+    <a href="/about.html">About</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="kicker">PACT current state</div>
+    <h1>OrdinalsWall — Current</h1>
+    <p class="intro-copy">
+      Active under PACT v1. What appears here conforms strictly to the current envelope.
+      The historical layer shows what came before and remains visible on chain.
+    </p>
+    <div class="notice" id="page-notice" aria-live="polite">Loading parser state…</div>
+  </header>
+
+  <main id="current-root" aria-live="polite">
+    <noscript>
+      <section class="empty-state">
+        <h2>JavaScript required for runtime rendering</h2>
+        <p class="empty-note">This page keeps its data layer separate and builds the object list in your browser from <code>/data/parser-state.json</code>.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-title" id="footer-title">awaiting parser-state</div>
+    <div class="footer-copy" id="footer-copy">
+      Runtime view of <code>/data/parser-state.json</code>. Pending objects remain outside the accepted layer until their dependencies exist.
+    </div>
+  </footer>
+</div>
+
+<script>
+  const DATA_URL = '/data/parser-state.json';
+  const MEMPOOL_API = 'https://mempool.space/api';
+  const blockDateCache = new Map();
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function truncateMiddle(value, left = 16, right = 6) {
+    const text = String(value ?? '');
+    if (text.length <= left + right + 1) return text;
+    return `${text.slice(0, left)}…${text.slice(-right)}`;
+  }
+
+  function txidFromInscriptionId(inscriptionId) {
+    return String(inscriptionId || '').replace(/i\d+$/, '');
+  }
+
+  function linkHtml(href, label, title) {
+    return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener" title="${escapeHtml(title || href)}">${escapeHtml(label)}</a>`;
+  }
+
+  function objectBlock(record) {
+    return record.block || record.position?.block || null;
+  }
+
+  function objectSat(record) {
+    return record.sat || record.data?.sat || null;
+  }
+
+  function objectInscriptionId(record) {
+    return record.inscription_id || record.inscriptionId || null;
+  }
+
+  function lastModifiedLabel(raw) {
+    if (!raw) return null;
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return raw;
+    return parsed.toLocaleString('en-GB', { hour12: false });
+  }
+
+  function inferCurrentName(record, type, fallbackKey) {
+    if (record.name) return record.name;
+    if (type === 'NAMESPACE' && record.ns) return record.ns;
+    if (type === 'WORLD' && record.ns && record.world) return `${record.ns}/${record.world}`;
+    if (type === 'WORLD' && record.name) return record.name;
+    if (type === 'AVATAR' && record.avatar) return record.avatar;
+    if (type === 'TRANSITION' && record.avatar && record.action) return `${record.avatar} · ${record.action}`;
+    return fallbackKey || 'unnamed object';
+  }
+
+  function formatValue(value) {
+    if (value === null) return 'null';
+    if (value === undefined) return 'unknown';
+    if (Array.isArray(value)) {
+      if (!value.length) return '[]';
+      return value.map((item) => typeof item === 'object' ? JSON.stringify(item) : String(item)).join(', ');
+    }
+    if (typeof value === 'object') return JSON.stringify(value);
+    return String(value);
+  }
+
+  function metaRowsHtml(rows) {
+    if (!rows.length) return '';
+    return `
+      <div class="meta-grid">
+        ${rows.map(([label, value]) => `
+          <div class="meta-label">${escapeHtml(label)}</div>
+          <div class="meta-value${String(label).includes('id') || String(label).includes('sat') ? ' mono' : ''}">${escapeHtml(formatValue(value))}</div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function metaSectionHtml(title, rows) {
+    if (!rows.length) return '';
+    return `<div class="meta-section-title">${escapeHtml(title)}</div>${metaRowsHtml(rows)}`;
+  }
+
+  function dataRows(data, exclude = []) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return [];
+    const blocked = new Set(exclude);
+    return Object.keys(data)
+      .filter((key) => !blocked.has(key))
+      .sort()
+      .map((key) => [`data.${key}`, data[key]]);
+  }
+
+  function worldNamesForNamespace(state, namespaceName) {
+    return Object.values(state.worlds || {})
+      .filter((record) => record.ns === namespaceName)
+      .map((record, index) => inferCurrentName(record, 'WORLD', `world-${index}`))
+      .sort();
+  }
+
+  function avatarNamesForWorld(state, namespaceName, worldName) {
+    return Object.values(state.avatars || {})
+      .filter((record, index) => {
+        const name = inferCurrentName(record, 'WORLD', `world-${index}`);
+        return record.ns === namespaceName && (record.world === worldName || name === worldName);
+      })
+      .map((record, index) => inferCurrentName(record, 'AVATAR', `avatar-${index}`))
+      .sort();
+  }
+
+  function objectRowsForIndex(state, item, record, displayName, inscriptionId, blockLine, sat) {
+    const commonRows = [
+      ['inscription_id', inscriptionId || 'unknown'],
+      ['block', blockLine]
+    ];
+    if (item.kind === 'AVATAR') {
+      return [
+        metaSectionHtml('identity', [
+          ['name', record.name || displayName],
+          ['namespace', record.ns || 'unknown'],
+          ['originating world', record.world || 'unknown']
+        ]),
+        metaSectionHtml('chain context', commonRows),
+        metaSectionHtml('data', dataRows(record.data, ['sat']))
+      ].join('');
+    }
+    if (item.kind === 'NAMESPACE') {
+      const worlds = worldNamesForNamespace(state, record.name || record.ns || displayName);
+      return [
+        metaSectionHtml('chain context', commonRows),
+        metaSectionHtml('worlds in namespace', [['worlds', worlds.length ? worlds.join(', ') : 'none visible']]),
+        metaSectionHtml('data', dataRows(record.data))
+      ].join('');
+    }
+    if (item.kind === 'WORLD') {
+      const avatars = avatarNamesForWorld(state, record.ns, record.name || displayName);
+      return [
+        metaSectionHtml('context', [
+          ['name', record.name || displayName],
+          ['namespace', record.ns || 'unknown']
+        ]),
+        metaSectionHtml('chain context', commonRows),
+        metaSectionHtml('avatars in world', [['avatars', avatars.length ? avatars.join(', ') : 'none visible']]),
+        metaSectionHtml('data', dataRows(record.data))
+      ].join('');
+    }
+    if (item.kind === 'TRANSITION') {
+      return [
+        metaSectionHtml('context', [
+          ['namespace', record.ns || 'unknown'],
+          ['world', record.world || 'unknown'],
+          ['avatar', record.avatar || 'unknown'],
+          ['action', record.action || 'unknown']
+        ]),
+        metaSectionHtml('chain context', [
+          ...commonRows,
+          ...(sat ? [['sat', sat]] : [])
+        ]),
+        metaSectionHtml('data', dataRows(record.data))
+      ].join('');
+    }
+    return metaSectionHtml('chain context', [...commonRows, ...(sat ? [['sat', sat]] : [])]);
+  }
+
+  async function fetchBlockDate(block) {
+    if (!Number.isInteger(block)) return null;
+    if (blockDateCache.has(block)) return blockDateCache.get(block);
+    try {
+      const hashResponse = await fetch(`${MEMPOOL_API}/block-height/${block}`);
+      if (!hashResponse.ok) throw new Error(`hash ${hashResponse.status}`);
+      const hash = (await hashResponse.text()).trim();
+      const blockResponse = await fetch(`${MEMPOOL_API}/block/${hash}`);
+      if (!blockResponse.ok) throw new Error(`block ${blockResponse.status}`);
+      const data = await blockResponse.json();
+      const iso = new Date(data.timestamp * 1000).toISOString().slice(0, 10);
+      blockDateCache.set(block, iso);
+      return iso;
+    } catch (_) {
+      blockDateCache.set(block, null);
+      return null;
+    }
+  }
+
+  function flattenAccepted(state) {
+    const accepted = [];
+
+    for (const [key, value] of Object.entries(state.namespaces || {})) {
+      accepted.push({
+        kind: 'NAMESPACE',
+        key,
+        record: value
+      });
+    }
+    for (const [key, value] of Object.entries(state.worlds || {})) {
+      accepted.push({
+        kind: 'WORLD',
+        key,
+        record: value
+      });
+    }
+    for (const [key, value] of Object.entries(state.avatars || {})) {
+      accepted.push({
+        kind: 'AVATAR',
+        key,
+        record: value
+      });
+    }
+    for (const [index, value] of (state.transitions || []).entries()) {
+      accepted.push({
+        kind: 'TRANSITION',
+        key: `transition-${index}`,
+        record: value
+      });
+    }
+
+    accepted.sort((a, b) => (objectBlock(a.record) || 0) - (objectBlock(b.record) || 0));
+    return accepted;
+  }
+
+  async function renderCurrent(state, lastModified) {
+    const root = document.getElementById('current-root');
+    const notice = document.getElementById('page-notice');
+    const footerTitle = document.getElementById('footer-title');
+    const footerCopy = document.getElementById('footer-copy');
+    const accepted = flattenAccepted(state);
+
+    notice.textContent = '';
+
+    if (!accepted.length) {
+      root.innerHTML = `
+        <section class="empty-state">
+          <h2>No accepted PACT v1 objects in this range</h2>
+          <p class="empty-note">The current parser-state contains no accepted namespaces, worlds, avatars, or transitions between blocks ${escapeHtml(state.indexed_from ?? '—')} and ${escapeHtml(state.indexed_through ?? '—')}.</p>
+          <p class="empty-note">When accepted objects do appear, this page will show their normatively required fields as first-order metadata rather than leaving them only in raw JSON.</p>
+          <p class="empty-note">Historical shows what already exists on chain as predecessor material. About explains the pattern in Wiard’s own words.</p>
+        </section>
+      `;
+    } else {
+      const rendered = [];
+      for (const item of accepted) {
+        const record = item.record;
+        const inscriptionId = objectInscriptionId(record);
+        const txid = inscriptionId ? txidFromInscriptionId(inscriptionId) : null;
+        const block = objectBlock(record);
+        const date = await fetchBlockDate(block);
+        const sat = objectSat(record);
+        const displayName = inferCurrentName(record, item.kind, item.key);
+        const blockLine = Number.isInteger(block)
+          ? `block ${block}${date ? ` · ${date}` : ''}`
+          : 'block unknown';
+        const context = [record.ns, record.world, record.avatar, record.action].filter(Boolean).join(' · ');
+        const satAnchor = sat ? `
+          <div class="sat-anchor">
+            <div class="sat-kicker">identity sat</div>
+            <a class="sat-link" href="https://ordinals.com/sat/${encodeURIComponent(sat)}" target="_blank" rel="noopener">${escapeHtml(sat)}</a>
+          </div>
+        ` : '';
+        rendered.push(`
+          <section class="object-card">
+            ${satAnchor}
+            <div class="card-head">
+              <div>
+                <h2>${escapeHtml(item.kind === 'TRANSITION' ? (record.action || displayName) : displayName)}</h2>
+                <div class="card-subline">${escapeHtml(blockLine)}${context ? ` · ${escapeHtml(context)}` : ''}</div>
+              </div>
+              <div class="card-type">${escapeHtml(item.kind)}</div>
+            </div>
+            ${objectRowsForIndex(state, item, record, displayName, inscriptionId, blockLine, sat)}
+            ${metaSectionHtml('local object key', [['key', item.key]])}
+            <div class="meta-links">
+              ${inscriptionId ? linkHtml(`https://ordinals.com/inscription/${inscriptionId}`, 'ordinals.com inscription') : '<span class="detail-note">ordinals link unavailable</span>'}
+              ${txid ? linkHtml(`https://mempool.space/tx/${txid}`, 'mempool.space tx') : ''}
+              ${inscriptionId ? `<a href="/object.html?id=${encodeURIComponent(inscriptionId)}">open inspector</a>` : ''}
+            </div>
+            <pre>${escapeHtml(JSON.stringify(record, null, 2))}</pre>
+          </section>
+        `);
+      }
+      root.innerHTML = rendered.join('');
+    }
+
+    footerTitle.textContent = `indexed blocks ${state.indexed_from ?? '—'} → ${state.indexed_through ?? '—'}`;
+    footerCopy.innerHTML = `Runtime view of <code>${escapeHtml(DATA_URL)}</code> · pending objects ${escapeHtml((state.pending || []).length)} · parser-state ${escapeHtml(lastModified || 'mtime unavailable')}`;
+  }
+
+  async function main() {
+    const notice = document.getElementById('page-notice');
+    try {
+      const response = await fetch(DATA_URL, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const state = await response.json();
+      await renderCurrent(state, lastModifiedLabel(response.headers.get('Last-Modified')));
+    } catch (error) {
+      notice.textContent = `current unavailable · ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+
+  main();
+</script>
+</body>
+</html>

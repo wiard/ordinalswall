@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Inspector</title>
+<meta name="description" content="Inspector view for one OrdinalsWall object.">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #777;
+    --line: #000;
+    --soft-line: #d7d7d7;
+    --bg-soft: #f6f6f6;
+    --ok: #0a7f2e;
+    --bad: #c0392b;
+    --idle: #666;
+    --accent: #16243f;
+    --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 28px 16px 48px;
+  }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.16em; }
+  .page { max-width: 820px; margin: 0 auto; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .nav a { color: inherit; }
+  .nav .back-link { color: var(--accent); }
+  .masthead, .footer, .object-card {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead {
+    padding: 18px 0 20px;
+    margin-bottom: 26px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .intro-copy, .notice, .card-subline, .detail-note, .footer-copy, .verify-note {
+    color: var(--muted);
+  }
+  .intro-copy { margin: 0; max-width: 72ch; }
+  .notice, .detail-note, .verify-note { font-size: 12px; margin-top: 8px; }
+  .verify-note.is-ok { color: var(--ok); }
+  .verify-note.is-bad { color: var(--bad); }
+  .object-card {
+    padding: 18px 0 20px;
+    margin-bottom: 18px;
+  }
+  .sat-anchor {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--soft-line);
+  }
+  .sat-kicker {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sat-link {
+    display: inline-block;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+    word-break: break-word;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .card-type {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 16px 0 14px;
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+  }
+  .meta-section-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 2px;
+  }
+  .meta-label {
+    color: var(--muted);
+    text-transform: lowercase;
+  }
+  .meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .verify-button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    cursor: pointer;
+  }
+  .verify-button[disabled] { opacity: 0.72; cursor: default; }
+  .verify-button.is-ok { color: var(--ok); border-color: var(--ok); background: #f7fcf8; }
+  .verify-button.is-bad { color: var(--bad); border-color: var(--bad); background: #fff8f7; }
+  .verify-button.is-busy { background: var(--bg-soft); }
+  .verify-results {
+    border: 1px solid var(--soft-line);
+    background: var(--bg-soft);
+    padding: 12px 14px;
+    margin: 0 0 16px 0;
+  }
+  .verify-row + .verify-row { margin-top: 12px; }
+  .verify-status {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .verify-status.is-ok { color: var(--ok); }
+  .verify-status.is-bad { color: var(--bad); }
+  .verify-status.is-idle { color: var(--idle); }
+  .verify-body {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  pre {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--soft-line);
+    background: var(--bg-soft);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .footer {
+    padding-top: 18px;
+    margin-top: 28px;
+  }
+  .footer-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 72ch;
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 12px 36px; }
+    h1 { font-size: 23px; }
+    .card-head { flex-direction: column; align-items: stretch; }
+    .meta-grid { grid-template-columns: 1fr; gap: 4px 0; }
+    .meta-label { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary">
+    <a href="/namespace.html">Namespace</a>
+    <span>|</span>
+    <a href="/world.html">World</a>
+    <span>|</span>
+    <a href="/avatar.html">Avatar</a>
+    <span>|</span>
+    <a href="/transition.html">Transition</a>
+    <span>|</span>
+    <a href="/pact-runtime.html">PACT Runtime</a>
+    <span>|</span>
+    <a href="/about.html">About</a>
+    <span>|</span>
+    <a class="back-link" id="back-link" href="/transition.html">Back</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="kicker"><a class="brand-link" href="/">Ordinals Wall</a></div>
+    <div class="kicker">PACT object inspector</div>
+    <h1 id="page-title">OrdinalsWall — Inspector</h1>
+    <p class="intro-copy" id="page-intro">Loading object data from <code>/data/parser-state.json</code>…</p>
+    <div class="notice" id="page-notice" aria-live="polite"></div>
+  </header>
+
+  <main id="object-root" aria-live="polite">
+    <noscript>
+      <section class="object-card">
+        <h2>JavaScript required for runtime rendering</h2>
+        <p class="detail-note">This page resolves the object id from the URL and reads <code>/data/parser-state.json</code> in your browser.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-title" id="footer-title">awaiting object</div>
+    <div class="footer-copy" id="footer-copy">
+      Inspector renders one object at a time. Raw payload stays visible. · <a class="brand-link" href="/graph.html">graph</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const DATA_URL = '/data/parser-state.json';
+  const MEMPOOL_API = 'https://mempool.space/api';
+  const blockDateCache = new Map();
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function txidFromInscriptionId(inscriptionId) {
+    return String(inscriptionId || '').replace(/i\d+$/, '');
+  }
+
+  function linkHtml(href, label, title) {
+    return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener" title="${escapeHtml(title || href)}">${escapeHtml(label)}</a>`;
+  }
+
+  function formatValue(value) {
+    if (value === null) return 'null';
+    if (value === undefined) return 'unknown';
+    if (Array.isArray(value)) {
+      if (!value.length) return '[]';
+      return value.map((item) => typeof item === 'object' ? JSON.stringify(item) : String(item)).join(', ');
+    }
+    if (typeof value === 'object') return JSON.stringify(value);
+    return String(value);
+  }
+
+  function metaRowsHtml(rows) {
+    if (!rows.length) return '';
+    return `
+      <div class="meta-grid">
+        ${rows.map(([label, value]) => `
+          <div class="meta-label">${escapeHtml(label)}</div>
+          <div class="meta-value${String(label).includes('id') || String(label).includes('sat') ? ' mono' : ''}">${escapeHtml(formatValue(value))}</div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function metaSectionHtml(title, rows) {
+    if (!rows.length) return '';
+    return `<div class="meta-section-title">${escapeHtml(title)}</div>${metaRowsHtml(rows)}`;
+  }
+
+  function dataRows(data, exclude = []) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return [];
+    const blocked = new Set(exclude);
+    return Object.keys(data)
+      .filter((key) => !blocked.has(key))
+      .sort()
+      .map((key) => [`data.${key}`, data[key]]);
+  }
+
+  function getObjectId() {
+    return new URLSearchParams(window.location.search).get('id');
+  }
+
+  async function fetchBlockDate(block) {
+    if (!Number.isInteger(block)) return null;
+    if (blockDateCache.has(block)) return blockDateCache.get(block);
+    try {
+      const hashResponse = await fetch(`${MEMPOOL_API}/block-height/${block}`);
+      if (!hashResponse.ok) throw new Error(`hash ${hashResponse.status}`);
+      const hash = (await hashResponse.text()).trim();
+      const blockResponse = await fetch(`${MEMPOOL_API}/block/${hash}`);
+      if (!blockResponse.ok) throw new Error(`block ${blockResponse.status}`);
+      const data = await blockResponse.json();
+      const iso = new Date(data.timestamp * 1000).toISOString().slice(0, 10);
+      blockDateCache.set(block, iso);
+      return iso;
+    } catch (_) {
+      blockDateCache.set(block, null);
+      return null;
+    }
+  }
+
+  function flattenAccepted(state) {
+    const accepted = [];
+    for (const [key, value] of Object.entries(state.namespaces || {})) accepted.push({ category: 'accepted', kind: 'NAMESPACE', key, record: value });
+    for (const [key, value] of Object.entries(state.worlds || {})) accepted.push({ category: 'accepted', kind: 'WORLD', key, record: value });
+    for (const [key, value] of Object.entries(state.avatars || {})) accepted.push({ category: 'accepted', kind: 'AVATAR', key, record: value });
+    for (const [index, value] of (state.transitions || []).entries()) accepted.push({ category: 'accepted', kind: 'TRANSITION', key: `transition-${index}`, record: value });
+    return accepted;
+  }
+
+  function historicalName(item) {
+    const body = item.body || {};
+    if (body.type === 'NAMESPACE' && body.ns) return `Namespace ${body.ns}`;
+    if (body.type === 'WORLD' && body.ns && body.world) return `World ${body.ns}/${body.world}`;
+    if (body.type === 'TRANSITION' && body.action === 'ARTICLE' && body.data && body.data.number) return `Open-field Article ${body.data.number}`;
+    if (body.type === 'TRANSITION' && body.action) return `${body.action} in ${body.world || body.ns || 'historical context'}`;
+    if (body.op && body.cycle) return `Cycle ${body.cycle} ${String(body.op).toUpperCase()}`;
+    return item.inscription_id;
+  }
+
+  function acceptedName(record, kind, fallback) {
+    if (record.name) return record.name;
+    if (kind === 'NAMESPACE' && record.ns) return record.ns;
+    if (kind === 'WORLD' && record.ns && record.world) return `${record.ns}/${record.world}`;
+    if (kind === 'AVATAR' && (record.name || record.avatar)) return record.name || record.avatar;
+    if (kind === 'TRANSITION' && record.avatar && record.action) return `${record.avatar} · ${record.action}`;
+    return fallback;
+  }
+
+  function objectBlock(record) {
+    return record.block || record.position?.block || null;
+  }
+
+  function objectSat(record) {
+    return record.sat || record.data?.sat || null;
+  }
+
+  function objectInscriptionId(record) {
+    return record.inscription_id || record.inscriptionId || null;
+  }
+
+  function deriveHistoricalObjectType(item) {
+    const body = item.body || {};
+    if (body.type === 'NAMESPACE' && (body.ns || body.name)) return 'NAMESPACE';
+    if (body.type === 'WORLD' && body.ns && body.world) return 'WORLD';
+    if ((body.type === 'AVATAR' || body.avatar) && (body.name || body.avatar)) return 'AVATAR';
+    if (body.type === 'TRANSITION' || body.op || body.action) return 'TRANSITION';
+    return 'TRANSITION';
+  }
+
+  function sortKeysUtf16(keys) {
+    return [...keys].sort((a, b) => {
+      const aUnits = Array.from(a).map((ch) => ch.charCodeAt(0));
+      const bUnits = Array.from(b).map((ch) => ch.charCodeAt(0));
+      const len = Math.min(aUnits.length, bUnits.length);
+      for (let i = 0; i < len; i += 1) {
+        if (aUnits[i] !== bUnits[i]) return aUnits[i] - bUnits[i];
+      }
+      return aUnits.length - bUnits.length;
+    });
+  }
+
+  function canonicalizePactValue(value) {
+    if (value === null) return 'null';
+    if (value === true) return 'true';
+    if (value === false) return 'false';
+    if (Number.isInteger(value)) return String(value);
+    if (typeof value === 'number') {
+      throw new Error('Float values are not allowed in pact-v1 canonical JSON.');
+    }
+    if (typeof value === 'string') return JSON.stringify(value.normalize('NFC'));
+    if (Array.isArray(value)) return `[${value.map((item) => canonicalizePactValue(item)).join(',')}]`;
+    if (typeof value === 'object') {
+      const keys = sortKeysUtf16(Object.keys(value));
+      return `{${keys.map((key) => `${canonicalizePactValue(key)}:${canonicalizePactValue(value[key])}`).join(',')}}`;
+    }
+    throw new Error(`Unsupported type for canonicalization: ${typeof value}`);
+  }
+
+  function canonicalizePact(value) {
+    return new TextEncoder().encode(canonicalizePactValue(value));
+  }
+
+  async function sha256Raw(bytesLike) {
+    const buffer = bytesLike instanceof Uint8Array ? bytesLike : new Uint8Array(bytesLike);
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
+  }
+
+  function bytesToHex(bytes) {
+    return [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  function hexHash(bytes) {
+    return `sha256:${bytesToHex(bytes)}`;
+  }
+
+  function concatBytes(...parts) {
+    const total = parts.reduce((sum, part) => sum + part.length, 0);
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const part of parts) {
+      out.set(part, offset);
+      offset += part.length;
+    }
+    return out;
+  }
+
+  async function leafHashForUtterance(utterance) {
+    const canonical = canonicalizePact(utterance);
+    return sha256Raw(concatBytes(Uint8Array.of(0x00), canonical));
+  }
+
+  async function merkleRootFromLeafHashes(leafHashes) {
+    const n = leafHashes.length;
+    if (n === 0) return sha256Raw(new Uint8Array(0));
+    if (n === 1) return leafHashes[0];
+    let split = 1;
+    while (split * 2 < n) split *= 2;
+    const leftRoot = await merkleRootFromLeafHashes(leafHashes.slice(0, split));
+    const rightRoot = await merkleRootFromLeafHashes(leafHashes.slice(split));
+    return sha256Raw(concatBytes(Uint8Array.of(0x01), leftRoot, rightRoot));
+  }
+
+  function parseJsonl(text) {
+    return text
+      .split('\n')
+      .filter((line, index, all) => line.length || index < all.length - 1)
+      .filter((line) => line.length)
+      .map((line) => ({ line, value: JSON.parse(line) }));
+  }
+
+  function findObject(state, id) {
+    for (const item of flattenAccepted(state)) {
+      const inscriptionId = objectInscriptionId(item.record);
+      if (inscriptionId === id) {
+        return {
+          category: 'accepted',
+          kind: item.kind,
+          displayName: acceptedName(item.record, item.kind, item.key),
+          inscriptionId,
+          block: objectBlock(item.record),
+          sat: objectSat(item.record),
+          key: item.key,
+          body: item.record,
+          record: item.record
+        };
+      }
+    }
+    for (const item of (state.historical || [])) {
+      if (item.inscription_id === id) {
+        const objectType = deriveHistoricalObjectType(item);
+        return {
+          category: 'historical',
+          kind: item.sub_type,
+          objectType,
+          displayName: historicalName(item),
+          inscriptionId: item.inscription_id,
+          block: item.block,
+          sat: item.sat,
+          reason: item.reason,
+          subType: item.sub_type,
+          body: item.body,
+          record: item
+        };
+      }
+    }
+    return null;
+  }
+
+  function typeBackTarget(found) {
+    const objectType = found.category === 'accepted' ? found.kind : (found.objectType || 'TRANSITION');
+    if (objectType === 'NAMESPACE') return { href: '/namespace.html', label: 'Back to Namespace' };
+    if (objectType === 'WORLD') return { href: '/world.html', label: 'Back to World' };
+    if (objectType === 'AVATAR') return { href: '/avatar.html', label: 'Back to Avatar' };
+    return { href: '/transition.html', label: 'Back to Transition' };
+  }
+
+  function checkpointDescriptor(found) {
+    const body = found.body || {};
+    if (found.category === 'historical' && Number.isInteger(body.cycle) && (body.root || body.merkle_root || body.data_commitment)) {
+      return {
+        cycle: body.cycle,
+        merkleRoot: body.root || body.merkle_root || null,
+        dataCommitment: body.data_commitment || null
+      };
+    }
+    const data = body.data || {};
+    if (found.category === 'accepted' && Number.isInteger(data.cycle) && (data.merkle_root || data.data_commitment)) {
+      return {
+        cycle: data.cycle,
+        merkleRoot: data.merkle_root || null,
+        dataCommitment: data.data_commitment || null
+      };
+    }
+    return null;
+  }
+
+  function lastModifiedLabel(raw) {
+    if (!raw) return null;
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return raw;
+    return parsed.toLocaleString('en-GB', { hour12: false });
+  }
+
+  async function sha256OfBuffer(buffer) {
+    const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+    const hex = [...new Uint8Array(hashBuffer)]
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('');
+    return `sha256:${hex}`;
+  }
+
+  async function verifyCheckpoint(found) {
+    const descriptor = checkpointDescriptor(found);
+    if (!descriptor) throw new Error('not a checkpoint-like object');
+    const checkpointResponse = await fetch(`/cycles/${descriptor.cycle}/checkpoint.json`, { cache: 'no-store' });
+    if (!checkpointResponse.ok) throw new Error(`checkpoint HTTP ${checkpointResponse.status}`);
+    const checkpoint = await checkpointResponse.json();
+    const treeResponse = await fetch(`/cycles/${descriptor.cycle}/tree.json`, { cache: 'no-store' });
+    if (!treeResponse.ok) throw new Error(`tree HTTP ${treeResponse.status}`);
+    const tree = await treeResponse.json();
+    const utterancesUrl = `/cycles/${descriptor.cycle}/utterances.jsonl`;
+    const utterancesResponse = await fetch(utterancesUrl, { cache: 'no-store' });
+    if (!utterancesResponse.ok) throw new Error(`utterances HTTP ${utterancesResponse.status}`);
+    const buffer = await utterancesResponse.arrayBuffer();
+    const computedDataCommitment = await sha256OfBuffer(buffer);
+    const text = new TextDecoder().decode(buffer);
+    const utterances = parseJsonl(text);
+    const leafHashes = [];
+    for (const entry of utterances) {
+      leafHashes.push(await leafHashForUtterance(entry.value));
+    }
+    const computedMerkleRoot = hexHash(await merkleRootFromLeafHashes(leafHashes));
+    const payloadChecks = [];
+    if (descriptor.dataCommitment) {
+      payloadChecks.push({
+        label: 'object data_commitment',
+        expected: descriptor.dataCommitment,
+        computed: computedDataCommitment,
+        ok: descriptor.dataCommitment === computedDataCommitment
+      });
+    }
+    if (descriptor.merkleRoot) {
+      payloadChecks.push({
+        label: 'object merkle_root',
+        expected: descriptor.merkleRoot,
+        computed: checkpoint.merkle_root,
+        ok: descriptor.merkleRoot === checkpoint.merkle_root
+      });
+    }
+    return [
+      {
+        label: 'data commitment',
+        explanation: 'Raw worklog bytes against checkpoint.data_commitment.',
+        expected: checkpoint.data_commitment,
+        computed: computedDataCommitment,
+        ok: checkpoint.data_commitment === computedDataCommitment
+      },
+      {
+        label: 'RFC 6962 merkle root',
+        explanation: 'Canonical utterances hashed with 0x00 leaves and 0x01 internal nodes.',
+        expected: checkpoint.merkle_root,
+        computed: computedMerkleRoot,
+        ok: checkpoint.merkle_root === computedMerkleRoot && tree.merkle_root === computedMerkleRoot
+      },
+      {
+        label: 'checkpoint object pointers',
+        explanation: 'Object-carried root or commitment agrees with the local checkpoint artifact.',
+        expected: payloadChecks.length
+          ? payloadChecks.map((check) => `${check.label}=${check.expected}`).join(' | ')
+          : 'no object-level pointer fields present',
+        computed: payloadChecks.length
+          ? payloadChecks.map((check) => `${check.label}=${check.computed}`).join(' | ')
+          : 'not applicable',
+        ok: payloadChecks.length ? payloadChecks.every((check) => check.ok) : true
+      }
+    ];
+  }
+
+  function worldNamesForNamespace(state, namespaceName) {
+    return Object.values(state.worlds || {})
+      .filter((record) => record.ns === namespaceName)
+      .map((record, index) => acceptedName(record, 'WORLD', `world-${index}`))
+      .sort();
+  }
+
+  function avatarNamesForWorld(state, namespaceName, worldName) {
+    return Object.values(state.avatars || {})
+      .filter((record) => record.ns === namespaceName && record.world === worldName)
+      .map((record, index) => acceptedName(record, 'AVATAR', `avatar-${index}`))
+      .sort();
+  }
+
+  function acceptedSectionsForObject(state, found, blockLine) {
+    const record = found.record;
+    const commonRows = [
+      ['inscription_id', found.inscriptionId],
+      ['txid', txidFromInscriptionId(found.inscriptionId)],
+      ['block', blockLine]
+    ];
+    if (found.kind === 'AVATAR') {
+      return [
+        metaSectionHtml('identity', [
+          ['name', record.name || found.displayName],
+          ['namespace', record.ns || 'unknown'],
+          ['originating world', record.world || 'unknown']
+        ]),
+        metaSectionHtml('chain context', commonRows),
+        metaSectionHtml('data', dataRows(record.data, ['sat']))
+      ].join('');
+    }
+    if (found.kind === 'NAMESPACE') {
+      return [
+        metaSectionHtml('chain context', commonRows),
+        metaSectionHtml('worlds in namespace', [['worlds', worldNamesForNamespace(state, record.name || record.ns || found.displayName).join(', ') || 'none visible']]),
+        metaSectionHtml('data', dataRows(record.data))
+      ].join('');
+    }
+    if (found.kind === 'WORLD') {
+      return [
+        metaSectionHtml('context', [
+          ['name', record.name || found.displayName],
+          ['namespace', record.ns || 'unknown']
+        ]),
+        metaSectionHtml('chain context', commonRows),
+        metaSectionHtml('avatars in world', [['avatars', avatarNamesForWorld(state, record.ns, record.name || found.displayName).join(', ') || 'none visible']]),
+        metaSectionHtml('data', dataRows(record.data))
+      ].join('');
+    }
+    if (found.kind === 'TRANSITION') {
+      return [
+        metaSectionHtml('context', [
+          ['namespace', record.ns || 'unknown'],
+          ['world', record.world || 'unknown'],
+          ['avatar', record.avatar || 'unknown'],
+          ['action', record.action || 'unknown']
+        ]),
+        metaSectionHtml('chain context', [...commonRows, ...(found.sat ? [['sat', found.sat]] : [])]),
+        metaSectionHtml('data', dataRows(record.data))
+      ].join('');
+    }
+    return metaSectionHtml('chain context', commonRows);
+  }
+
+  function verifyRowsPlaceholder() {
+    return `
+      <div class="verify-results" id="verify-results">
+        <div class="verify-row">
+          <div class="verify-status is-idle">idle</div>
+          <div class="verify-body">data commitment · worklog bytes against checkpoint.data_commitment.</div>
+        </div>
+        <div class="verify-row">
+          <div class="verify-status is-idle">idle</div>
+          <div class="verify-body">RFC 6962 merkle root · canonical utterances with 0x00 and 0x01 separators.</div>
+        </div>
+        <div class="verify-row">
+          <div class="verify-status is-idle">idle</div>
+          <div class="verify-body">checkpoint object pointers · object-carried root or commitment against the local checkpoint artifact.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function renderObject(state, found, lastModified) {
+    const root = document.getElementById('object-root');
+    const title = document.getElementById('page-title');
+    const intro = document.getElementById('page-intro');
+    const notice = document.getElementById('page-notice');
+    const footerTitle = document.getElementById('footer-title');
+    const footerCopy = document.getElementById('footer-copy');
+    const backLink = document.getElementById('back-link');
+    const date = await fetchBlockDate(found.block);
+    const blockLine = Number.isInteger(found.block) ? `block ${found.block}${date ? ` · ${date}` : ''}` : 'block unknown';
+    const txid = txidFromInscriptionId(found.inscriptionId);
+    const descriptor = checkpointDescriptor(found);
+    const backTarget = typeBackTarget(found);
+
+    title.textContent = found.displayName;
+    intro.innerHTML = `${escapeHtml(found.category)} object · ${escapeHtml(blockLine)}`;
+    backLink.href = backTarget.href;
+    backLink.textContent = backTarget.label;
+    notice.textContent = '';
+
+    const verifyBlock = descriptor ? `
+      <div class="meta-links">
+        <button class="verify-button" id="verify-button" type="button">verify</button>
+        <span class="verify-note" id="verify-note">Verifies local cycle files under <code>/cycles/${descriptor.cycle}/</code>.</span>
+      </div>
+      ${verifyRowsPlaceholder()}
+    ` : '';
+    const satAnchor = found.sat ? `
+      <div class="sat-anchor">
+        <div class="sat-kicker">identity sat</div>
+        <a class="sat-link" href="https://ordinals.com/sat/${encodeURIComponent(found.sat)}" target="_blank" rel="noopener">${escapeHtml(found.sat)}</a>
+      </div>
+    ` : '';
+
+    const historicalSections = `
+      ${metaSectionHtml('chain context', [
+        ['inscription_id', found.inscriptionId],
+        ['txid', txid],
+        ['sat', found.sat || 'unknown'],
+        ['block', blockLine]
+      ])}
+      ${metaSectionHtml('classification', [
+        ['sub_type', found.subType],
+        ['reason', found.reason]
+      ])}
+    `;
+    const acceptedSections = acceptedSectionsForObject(state, found, blockLine);
+
+    root.innerHTML = `
+      <section class="object-card">
+        ${satAnchor}
+        <div class="card-head">
+          <div>
+            <h2>${escapeHtml(found.kind === 'TRANSITION' && found.category === 'accepted' ? (found.record.action || found.displayName) : found.displayName)}</h2>
+            <div class="card-subline">${escapeHtml(blockLine)}</div>
+          </div>
+          <div class="card-type">${escapeHtml(found.category === 'historical' ? found.subType : found.kind)}</div>
+        </div>
+        ${found.category === 'historical' ? historicalSections : acceptedSections}
+        <div class="meta-links">
+          ${linkHtml(`https://ordinals.com/inscription/${found.inscriptionId}`, 'ordinals.com inscription')}
+          ${linkHtml(`https://mempool.space/tx/${txid}`, 'mempool.space tx')}
+        </div>
+        ${verifyBlock}
+        <pre>${escapeHtml(JSON.stringify(found.body, null, 2))}</pre>
+      </section>
+    `;
+
+    footerTitle.textContent = `${found.category} object`;
+    footerCopy.innerHTML = `Runtime view of <code>${escapeHtml(DATA_URL)}</code> · parser-state range ${escapeHtml(state.indexed_from ?? '—')} → ${escapeHtml(state.indexed_through ?? '—')} · parser-state ${escapeHtml(lastModified || 'mtime unavailable')} · <a class="brand-link" href="/graph.html">graph</a>`;
+
+    if (descriptor) {
+      const button = document.getElementById('verify-button');
+      const note = document.getElementById('verify-note');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        button.className = 'verify-button is-busy';
+        button.textContent = 'verifying…';
+        note.className = 'verify-note';
+        try {
+          const checks = await verifyCheckpoint(found);
+          const ok = checks.every(check => check.ok);
+          const results = document.getElementById('verify-results');
+          button.className = `verify-button ${ok ? 'is-ok' : 'is-bad'}`;
+          button.textContent = ok ? 'verified ✓' : 'mismatch ✗';
+          note.className = `verify-note ${ok ? 'is-ok' : 'is-bad'}`;
+          note.textContent = ok
+            ? 'All checkpoint-level checks agree with the local cycle files.'
+            : 'One or more checkpoint-level checks disagree with the local cycle files.';
+          if (results) {
+            results.innerHTML = checks.map((check) => `
+              <div class="verify-row">
+                <div class="verify-status ${check.ok ? 'is-ok' : 'is-bad'}">${check.ok ? 'ok' : 'mismatch'}</div>
+                <div class="verify-body">
+                  <strong>${escapeHtml(check.label)}</strong> · ${escapeHtml(check.explanation)}<br>
+                  <span class="detail-note">computed ${escapeHtml(check.computed)}${check.expected ? ` · expected ${escapeHtml(check.expected)}` : ''}</span>
+                </div>
+              </div>
+            `).join('');
+          }
+        } catch (error) {
+          const results = document.getElementById('verify-results');
+          button.className = 'verify-button is-bad';
+          button.textContent = 'unreachable';
+          note.className = 'verify-note is-bad';
+          note.textContent = `verification unavailable · ${error instanceof Error ? error.message : String(error)}`;
+          if (results) {
+            results.innerHTML = `
+              <div class="verify-row">
+                <div class="verify-status is-bad">unavailable</div>
+                <div class="verify-body">${escapeHtml(error instanceof Error ? error.message : String(error))}</div>
+              </div>
+            `;
+          }
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  }
+
+  async function main() {
+    const id = getObjectId();
+    const notice = document.getElementById('page-notice');
+    if (!id) {
+      notice.textContent = 'missing object id';
+      return;
+    }
+    try {
+      const response = await fetch(DATA_URL, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const state = await response.json();
+      const found = findObject(state, id);
+      if (!found) {
+        notice.textContent = `object not found in parser-state · ${id}`;
+        return;
+      }
+      await renderObject(state, found, lastModifiedLabel(response.headers.get('Last-Modified')));
+    } catch (error) {
+      notice.textContent = `inspector unavailable · ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+
+  main();
+</script>
+</body>
+</html>

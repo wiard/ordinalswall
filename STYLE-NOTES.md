@@ -1,0 +1,37 @@
+- Base pattern comes from `https://wanderer.bitronaut.io/cycles.html`.
+- One HTML file per page, with inline `<style>` and inline `<script>`.
+- Reused CSS variables from `cycles.html`: `--bg`, `--text`, `--muted`, `--line`, `--soft-line`, `--bg-soft`, `--ok`, `--bad`, `--idle`, `--font-mono`.
+- White background, black text, muted gray metadata, tiny green/red status only when needed.
+- Monospace throughout: `SF Mono`, `Menlo`, `Consolas`, `Courier New`.
+- Narrow centered page column: about `820px` max width.
+- Typography stays small and technical: `14px` body, `28px` page title, `11–12px` metadata.
+- Use top and bottom rules for page sections instead of panels or shadows.
+- Metadata uses aligned two-column grids, lowercase labels, tabular numerics where helpful.
+- Links stay underlined and unbranded; no buttons except verify actions.
+- Cards feel like ledger entries, not app widgets.
+- Keep whitespace generous and rhythm calm.
+- No logos, no icons, no motion, no decorative gradients.
+- Navigation now follows object types rather than site functions.
+- The five primary tabs are `Namespace`, `World`, `Avatar`, `Transition`, and `About`.
+- The homepage is now a short essay with clickable object-type introductions and live counters.
+- The former function-oriented tabs were archived locally in `archive/phase-4/`.
+- Inspector uses the same tone, but with a larger raw payload `<pre>`.
+- Accepted objects surface their normative type fields as aligned metadata sections before the raw envelope.
+- Verify output stays inline and factual: three compact status rows, using only `--ok`, `--bad`, and `--idle`.
+- Namespace integrates the old graph logic as an internal hierarchical subsection rather than a top-level tab.
+- Graph can still be rendered locally as a standalone ontology view when hierarchy needs to be inspected directly.
+- Graph rows now carry byte weight in muted monospace: on-chain payload size for every visible node, and for cycle checkpoints also off-chain byte totals from local `utterances.jsonl` plus `tree.json`.
+- Graph summaries stay hierarchical rather than dashboard-like: namespace/world/group headers carry only count context, while individual rows carry the byte weight itself.
+- Cycle checkpoints distinguish `on-chain` from `off-chain via Merkle`, so the reader can see when a small anchored envelope is standing in for larger local artifacts.
+- Cycle rows stay factual about source quality: if a local checkpoint artifact exists without a preserved anchor envelope, the graph says so instead of inventing on-chain byte counts.
+- Avatar is the fifth main tab, using the cycle-ledger pattern instead of the object-card pattern.
+- Avatar headers mirror `cycles.html`: cycle title, block span, anchor, utterance counts, and per-cycle verify.
+- Utterances render as narrative fragments with `seq`, `zone`, `status`, `confidence`, body text, source, source hash, and timestamp.
+- When a checkpoint exists without local utterance bytes, the page says so plainly as `envelope only`.
+- About keeps Wiard’s original `main` and visual rhythm intact.
+- Navigation is a thin textual row: `Namespace | World | Avatar | Transition | About`.
+- JavaScript only enhances runtime rendering and verify actions.
+- Degrade gracefully: without JS, the user still sees page framing and an explanatory message.
+- Sat as identity anchor: when a sat is known, it appears first and prominently as a direct `ordinals.com/sat/...` link.
+- Verify-as-core: inspector pages always show raw payload immediately; checkpoint-like objects add browser-side SHA-256 verification against local cycle files.
+- Invitation tone: page copy names the namespace, the world, and the avatar without possessive or official language.
