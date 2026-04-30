@@ -9,11 +9,11 @@ Just HTML and reproducible pages.
 ## What's here
 
 - Static pages for concepts and tools  
-- A public demo of PACT Runtime  
+- ABOUT page with the embedded PACT Runtime demo  
 
 ## PACT Runtime demo
 
-https://ordinalswall.com/pact-runtime.html
+https://ordinalswall.com/about.html#pact-runtime
 
 ## Run locally
 
@@ -21,7 +21,7 @@ python3 -m http.server 8080
 
 Then open:
 
-http://localhost:8080/pact-runtime.html
+http://localhost:8080/about.html#pact-runtime
 
 ## Structure
 

@@ -152,8 +152,6 @@
   <span class="sep">|</span>
   <a href="/transition.html">Transition</a>
   <span class="sep">|</span>
-  <a href="/pact-runtime.html">PACT Runtime</a>
-  <span class="sep">|</span>
   <a href="/about.html" aria-current="page">About</a>
 </nav>
 
@@ -300,6 +298,19 @@
     <li><span class="label">Blockamoto</span> &mdash; envisioning a real world on Bitcoin Core.</li>
     <li><span class="label">Peter Todd</span> &mdash; OpenTimestamps, the Merkle-batching pattern.</li>
   </ul>
+</section>
+
+<hr>
+
+<section>
+  <h2 id="pact-runtime">PACT Runtime</h2>
+  <p><strong>Core</strong></p>
+  <p>event → hash → Merkle → anchor → Bitcoin → verify</p>
+  <p><strong>Command</strong></p>
+  <p><code>npm run verify:onchain &lt;event_hash&gt;</code></p>
+  <p>If it returns VALID, the claim is independently verifiable.</p>
+  <p><strong>GitHub</strong></p>
+  <p><a href="https://github.com/wiard/pact-runtime">https://github.com/wiard/pact-runtime</a></p>
 </section>
 
 <footer>
