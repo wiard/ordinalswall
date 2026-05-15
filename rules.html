@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Rules</title>
+<meta name="description" content="RULES is the fourth protocol on Ordinalswall — public statements about how the wall may be read.">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .top-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .top-nav a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top-nav a[aria-current="page"] {
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .top-nav .sep { margin: 0 8px; color: #666; }
+  .sub-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 24px 0 24px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .sub-nav a {
+    color: #999;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sub-nav a:hover { color: #000; }
+  .sub-nav a[aria-current="page"] {
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .sub-nav .sep { margin: 0 8px; color: #999; }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 120px 24px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 32px 0;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.01em;
+  }
+  header .lead {
+    font-size: 15px;
+    margin: 0;
+  }
+  section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 16px 0; }
+  a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration: none; }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+  ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+  }
+  ul li:last-child { border-bottom: none; }
+  .label {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  .quiet {
+    color: #666;
+    font-size: 12px;
+  }
+  .axiom {
+    padding: 8px 0;
+  }
+  .axiom-key {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  code {
+    font: inherit;
+    font-size: 12px;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    word-break: break-all;
+  }
+  .inscription-id {
+    font-size: 11px;
+    word-break: break-all;
+    display: inline-block;
+    color: #000;
+  }
+  .formula {
+    font-size: 13px;
+    background: #f4f4f4;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-left: 2px solid #000;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 16px;
+    border-top: 1px solid #000;
+    font-size: 12px;
+    color: #666;
+  }
+  footer a { color: #666; }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    main { padding: 40px 16px 80px 16px; }
+    .top-nav { padding: 16px 16px 0 16px; font-size: 11px; letter-spacing: 0.04em; }
+    .top-nav .sep { margin: 0 4px; }
+    .sub-nav { padding: 6px 16px 0 16px; font-size: 9px; }
+    header h1 { font-size: 22px; }
+    header .lead { font-size: 14px; }
+    .label { min-width: 100px; }
+    .axiom-key { min-width: 100px; }
+    .inscription-id, code, pre { word-break: break-all; overflow-wrap: anywhere; }
+    ul li .label { display: block; min-width: 0; margin-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Primary">
+  <a href="/namespace.html">Namespace</a>
+  <span class="sep">|</span>
+  <a href="/world.html">World</a>
+  <span class="sep">|</span>
+  <a href="/avatar.html">Avatar</a>
+  <span class="sep">|</span>
+  <a href="/transition.html">Transition</a>
+  <span class="sep">|</span>
+  <a href="/about.html">About</a>
+</nav>
+<nav class="sub-nav" aria-label="Secondary">
+  <a href="/" style="color: #b32020;">Home</a>
+  <span class="sep">|</span>
+  <a href="/astrology.html">Astrology</a>
+  <span class="sep">|</span>
+  <a href="/mathematics.html">Mathematics</a>
+  <span class="sep">|</span>
+  <a href="/rules.html" aria-current="page">Rules</a>
+  <span class="sep">|</span>
+  <a href="/live.html">Live</a>
+  <span class="sep">|</span>
+  <a href="/theory.html">Theory</a>
+  <span class="sep">|</span>
+  <a href="/protocols.html">Protocols</a>
+</nav>
+
+<main>
+
+<header>
+  <div class="eyebrow"><a class="brand-link" href="/">ordinals wall</a></div>
+  <h1>Rules</h1>
+  <p class="lead">Public statements about how the wall may be read.</p>
+</header>
+
+<hr>
+
+<section class="essay">
+  <h2>What you find here</h2>
+  <p>RULES is the fourth protocol on the Ordinalswall, alongside PACT, KINSHIP, and LINEAGE. The first three declare what <em>is</em>. RULES declares what <em>follows</em>.</p>
+  <p>A rule is not a fact. It is a public statement about how the facts on the wall may be read together. Anyone can inscribe a rule. This page shows the first one, explains how rules are shaped, and invites others to write their own.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <h2>The first rule</h2>
+  <p>Inscribed on Bitcoin mainnet on May 4, 2026.</p>
+  <p>Inscription: <a href="https://ordinals.com/inscription/3e72086f88d791f5122e1cb0bab0727761ec2462ef4badf93dcd60a93e89840fi0" target="_blank" rel="noopener">3e72086f88d791f5122e1cb0bab0727761ec2462ef4badf93dcd60a93e89840fi0</a></p>
+  <p>Expression:</p>
+  <pre style="background: #f6f6f6; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 16px;"><code>IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)</code></pre>
+  <p>The rule is intentionally simple. Its purpose was not to make a strong claim. It was to plant the protocol — to put the first artefact of a fourth kind on the wall, parallel to PACT, KINSHIP, and LINEAGE. From this seed, more can grow.</p>
+  <figure style="margin: 24px 0; max-width: 70ch;">
+    <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg"
+         style="width: 100%; height: auto; display: block;"
+         role="img" aria-labelledby="rules-fig-title rules-fig-desc">
+      <title id="rules-fig-title">Logical structure of the first RULES inscription</title>
+      <desc id="rules-fig-desc">Three premises — kinship of A and B, avatar A exists, avatar B exists — combine through an AND gate to derive the conclusion that A and B are related. The premises are inscribed on the wall; the conclusion is derivable by any reader.</desc>
+      <defs>
+        <marker id="rules-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="80" y="40" width="150" height="56" rx="2" fill="#fff" stroke="#16243f" stroke-width="0.5"/>
+      <text x="155" y="64" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="13" fill="#000">kinship(A,B)</text>
+      <text x="155" y="82" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="11" fill="#777">declared on chain</text>
+      <rect x="265" y="40" width="150" height="56" rx="2" fill="#fff" stroke="#16243f" stroke-width="0.5"/>
+      <text x="340" y="64" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="13" fill="#000">avatar(A)</text>
+      <text x="340" y="82" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="11" fill="#777">exists in PACT</text>
+      <rect x="450" y="40" width="150" height="56" rx="2" fill="#fff" stroke="#16243f" stroke-width="0.5"/>
+      <text x="525" y="64" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="13" fill="#000">avatar(B)</text>
+      <text x="525" y="82" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="11" fill="#777">exists in PACT</text>
+      <line x1="155" y1="96" x2="320" y2="155" stroke="#777" stroke-width="0.5"/>
+      <line x1="340" y1="96" x2="340" y2="155" stroke="#777" stroke-width="0.5"/>
+      <line x1="525" y1="96" x2="360" y2="155" stroke="#777" stroke-width="0.5"/>
+      <rect x="295" y="155" width="90" height="36" rx="18" fill="#fff" stroke="#000" stroke-width="1"/>
+      <text x="340" y="175" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="13" fill="#000">AND</text>
+      <line x1="340" y1="191" x2="340" y2="222" stroke="#000" stroke-width="1" marker-end="url(#rules-arrow)"/>
+      <rect x="240" y="230" width="200" height="56" rx="2" fill="#f6f6f6" stroke="#16243f" stroke-width="1"/>
+      <text x="340" y="254" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="13" fill="#000">related(A,B)</text>
+      <text x="340" y="272" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, Courier New, monospace" font-size="11" fill="#777">derivable, not inscribed</text>
+    </svg>
+    <figcaption style="font-family: var(--font-mono); font-size: 11px; color: #777; text-align: center; margin-top: 8px; letter-spacing: 0.04em;">
+      IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)
+    </figcaption>
+  </figure>
+</section>
+
+<hr>
+
+<section class="essay">
+  <h2>What an inscription looks like</h2>
+  <p>The first RULES envelope, exactly as it sits in the witness:</p>
+  <pre style="background: #f6f6f6; padding: 16px; overflow-x: auto; font-size: 12px; line-height: 1.5; margin: 0 0 16px;"><code>{
+  "p": "rules",
+  "v": 1,
+  "type": "RULE",
+  "rule_id": "kinship-implies-relation",
+  "expression": "IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)",
+  "applies_to_protocols": ["pact", "kinship"],
+  "declared_by": "Wiard Vasen",
+  "declared_at": "2026-05-04T...",
+  "note": "An inscribed rule is a public statement about how the wall may be read..."
+}</code></pre>
+  <p><code>p</code> marks the protocol — <code>rules</code>. <code>v</code> is the version. <code>type</code> is the kind of inscription within the protocol; here, <code>RULE</code>. <code>rule_id</code> is a stable handle the rule can be referenced by. <code>expression</code> is the rule itself in human-readable form. <code>applies_to_protocols</code> names which protocols the rule reads from. <code>declared_by</code> and <code>declared_at</code> place the rule in the world. <code>note</code> is room for context.</p>
+  <p>This is what is on chain. Permanent, addressable, public.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <h2>Towards machine-readable rules</h2>
+  <p>The <code>expression</code> field is for human readers. For a reader program to evaluate a rule deterministically, a machine-readable form helps. One proposal — not yet inscribed — adds an <code>ast</code> field that mirrors the expression as a tree, plus a <code>predicate_definitions</code> field that resolves which protocol each predicate comes from.</p>
+  <p>The first rule, in this proposed v2 shape:</p>
+  <pre style="background: #f6f6f6; padding: 16px; overflow-x: auto; font-size: 12px; line-height: 1.5; margin: 0 0 16px;"><code>{
+  "p": "rules",
+  "v": 2,
+  "type": "RULE",
+  "rule_id": "kinship-implies-relation",
+  "expression": "IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)",
+  "ast": {
+    "if": {
+      "and": [
+        {"predicate": "kinship", "args": ["A", "B"]},
+        {"predicate": "avatar", "args": ["A"]},
+        {"predicate": "avatar", "args": ["B"]}
+      ]
+    },
+    "then": {"predicate": "related", "args": ["A", "B"]}
+  },
+  "predicate_definitions": {
+    "kinship": {"protocol": "kinship", "version": 1},
+    "avatar": {"protocol": "pact", "version": 1},
+    "related": {"protocol": "rules", "version": 2}
+  }
+}</code></pre>
+  <p>The same rule, written so a parser can walk it.</p>
+  <p>Two further sketches, also in v2 shape, to show what becomes possible.</p>
+  <p><strong>Transitive relation:</strong></p>
+  <pre style="background: #f6f6f6; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 16px;"><code>IF related(A,B) AND related(B,C) THEN related(A,C)</code></pre>
+  <p>If A is related to B, and B is related to C, then A is related to C. A reader applying both this rule and the first one against the current chain would derive a richer set of pairs than the kinship inscriptions alone state.</p>
+  <p><strong>Active avatar:</strong></p>
+  <pre style="background: #f6f6f6; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 16px;"><code>IF avatar(A) AND has_transitions(A) THEN active(A)</code></pre>
+  <p>An avatar with at least one transition is active. The predicate <code>active</code> is introduced by this rule itself — it does not exist in PACT. New predicates can be brought into the world by the rules that define them.</p>
+  <p>v1 RULES inscriptions remain valid forever. v2 is one possible elaboration. Other elaborations are possible. The wall does not require any of them; readers do.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <h2>How to write your own rule</h2>
+  <p>Anyone can inscribe a rule. There is no permission and there is no canonical authority. The wall accepts what is inscribed, and readers choose which rules to apply.</p>
+  <p><strong>Pick a rule_id.</strong> A short stable name, hyphen-separated, that you will not change later. The first rule is <code>kinship-implies-relation</code>. Yours might be <code>transitive-kinship</code>, or <code>recognised-by-recognised</code>, or whatever the rule actually does.</p>
+  <p><strong>Write the expression.</strong> Plain logical English with named predicates and capital-letter variables. Keep it readable. If a sentence describes the rule, that sentence should match the expression closely.</p>
+  <p><strong>Name the predicates and where they come from.</strong> <code>avatar</code> comes from PACT. <code>kinship</code> comes from KINSHIP. <code>acknowledges</code> comes from LINEAGE. New predicates introduced by the rule itself — like <code>related</code>, or <code>active</code> — belong to RULES.</p>
+  <p><strong>Write a note.</strong> One or two sentences. What does the rule do, and why. The note is the only field that speaks to a future reader who has no other context.</p>
+  <p><strong>Inscribe as a fresh-sat inscription.</strong> The envelope is JSON, <code>application/json</code>, in an Ordinals envelope. No bitmap district binding, no preserved-sat flow needed. The rule stands on its own.</p>
+  <p>The wall holds it from then on. Whether a rule matters depends on who applies it, who builds on it, and who contests it. That is no different from how rules in any other public system work.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <h2>Open questions</h2>
+  <p>A few things are not yet decided, and may stay open by design.</p>
+  <p><strong>Conflict semantics.</strong> If two rules give contradictory conclusions, no resolution is specified. A reader can apply both and see the divergence; a reader can choose one rule set over another; a reader can leave the contradiction unresolved. The wall does not arbitrate.</p>
+  <p><strong>Predicate ownership.</strong> Anyone can introduce a new predicate by writing a rule that uses it. Two rules can use the same predicate name to mean different things. There is no central registry. Readers will need to look at <code>predicate_definitions</code> to know which protocol-version a predicate belongs to.</p>
+  <p><strong>Recursion.</strong> The shape sketched above does not place limits on recursion. A practical reader will need to choose them — depth bounds, fact-set-size bounds, or termination heuristics. The protocol does not prescribe these.</p>
+  <p><strong>Evaluator implementations.</strong> No reference reader yet exists. The protocol-reader at <code>/Users/wiardvasen/protocol-reader/</code> will be extended. Others may write their own. Different readers may produce different derivations from the same rule set; that is the point, and the test.</p>
+  <p>These are choices the community will make, or not make, by inscribing further rules and writing readers. The wall holds the artefacts. The reasoning is what humans and machines do with them.</p>
+</section>
+
+<footer>
+  <p>
+    Ordinals Wall is maintained as a personal scratchpad by
+    <a href="https://bitronaut.io">bitronaut.io</a>.
+    Not Jarvis. Jeeves.
+  </p>
+</footer>
+
+<section class="essay">
+  <div class="section-title">Full specification</div>
+  <p>The complete formal specification of the three protocols described above — KINSHIP, LINEAGE, and RULES — is available as a PDF document. It includes the envelope forms, validity rules, evaluation procedures, intellectual context, boundaries, future extensions, pseudocode, and worked examples for each protocol.</p>
+  <p><a href="/pact-rules.pdf" style="color: #16243f;">Rules, Protocols and an Ontology on Ordinals, Bitcoin (PDF)</a> — Wiard Vasen, May 2026.</p>
+</section>
+
+</main>
+
+</body>
+</html>

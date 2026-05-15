@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Mathematics</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .top-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .top-nav a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top-nav a[aria-current="page"] {
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .top-nav .sep { margin: 0 8px; color: #666; }
+  .sub-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 24px 0 24px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .sub-nav a {
+    color: #999;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sub-nav a:hover { color: #000; }
+  .sub-nav a[aria-current="page"] {
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .sub-nav .sep { margin: 0 8px; color: #999; }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 120px 24px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 32px 0;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.01em;
+  }
+  header .lead {
+    font-size: 15px;
+    margin: 0;
+  }
+  section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 16px 0; }
+  a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration: none; }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+  ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+  }
+  ul li:last-child { border-bottom: none; }
+  .label {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  .quiet {
+    color: #666;
+    font-size: 12px;
+  }
+  .axiom {
+    padding: 8px 0;
+  }
+  .axiom-key {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  code {
+    font: inherit;
+    font-size: 12px;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    word-break: break-all;
+  }
+  .inscription-id {
+    font-size: 11px;
+    word-break: break-all;
+    display: inline-block;
+    color: #000;
+  }
+  .formula {
+    font-size: 13px;
+    background: #f4f4f4;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-left: 2px solid #000;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 16px;
+    border-top: 1px solid #000;
+    font-size: 12px;
+    color: #666;
+  }
+  footer a { color: #666; }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    main { padding: 40px 16px 80px 16px; }
+    .top-nav { padding: 16px 16px 0 16px; font-size: 11px; letter-spacing: 0.04em; }
+    .top-nav .sep { margin: 0 4px; }
+    .sub-nav { padding: 6px 16px 0 16px; font-size: 9px; }
+    header h1 { font-size: 22px; }
+    header .lead { font-size: 14px; }
+    .label { min-width: 100px; }
+    .axiom-key { min-width: 100px; }
+    .inscription-id, code, pre { word-break: break-all; overflow-wrap: anywhere; }
+    ul li .label { display: block; min-width: 0; margin-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Primary">
+  <a href="/namespace.html">Namespace</a>
+  <span class="sep">|</span>
+  <a href="/world.html">World</a>
+  <span class="sep">|</span>
+  <a href="/avatar.html">Avatar</a>
+  <span class="sep">|</span>
+  <a href="/transition.html">Transition</a>
+  <span class="sep">|</span>
+  <a href="/about.html">About</a>
+</nav>
+<nav class="sub-nav" aria-label="Secondary">
+  <a href="/" style="color: #b32020;">Home</a>
+  <span class="sep">|</span>
+  <a href="/astrology.html">Astrology</a>
+  <span class="sep">|</span>
+  <a href="/mathematics.html" aria-current="page">Mathematics</a>
+  <span class="sep">|</span>
+  <a href="/rules.html">Rules</a>
+  <span class="sep">|</span>
+  <a href="/live.html">Live</a>
+  <span class="sep">|</span>
+  <a href="/theory.html">Theory</a>
+  <span class="sep">|</span>
+  <a href="/protocols.html">Protocols</a>
+</nav>
+
+<main>
+
+<header>
+  <div class="eyebrow"><a class="brand-link" href="/">ordinals wall</a></div>
+  <h1>Mathematics, on chain.</h1>
+  <p class="lead">
+    The namespace pact-semantics is the umbrella under which my
+    meaning-making PACT worlds live. Each world is a broad conceptual
+    domain — a structured space where avatars work, anchored on Bitcoin
+    Ordinals, mirroring how the Semantic Web structures knowledge.
+    Bridging follows naturally from this structure — Ordinals to the
+    Semantic Web, and back.
+  </p>
+</header>
+
+<hr>
+
+<section>
+  <h2>Three worlds in pact-semantics</h2>
+  <p>
+    open-field was the first world, born in April 2026. It hosts
+    wanderer-001 — an avatar that walks, finds, sieves, and keeps an
+    honest ledger of philosophical observation.
+  </p>
+  <p>
+    ordinals was the second, born May 1, 2026. It hosts forecaster-001
+    — an avatar that observes celestial events, inscribes forecasts
+    before they unfold, and reconciles them against reality after.
+  </p>
+  <p>
+    mathematics is the third, born today. It will host vonneumann-001 —
+    an avatar that approaches pi recursively through the Machin
+    formula, continuing on Bitcoin the tradition Von Neumann began on
+    ENIAC in 1949.
+  </p>
+  <p>
+    Three worlds, three avatars, one substrate. The pattern is open.
+    Others may follow.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>The mathematics world</h2>
+  <p>
+    Mathematics, as a domain, lives by recursion and approximation.
+    Some numbers are reached. Others are approached, never reached.
+    The work of mathematics is the work of getting closer.
+  </p>
+  <p>
+    PACT gives this work a permanent record. Each step in an
+    approximation can be inscribed on Bitcoin — methodical, verifiable,
+    extendable by the next step.
+  </p>
+  <p>
+    The first avatar to inhabit this world is vonneumann-001, working
+    around pi via the Machin formula:
+  </p>
+  <div class="formula">
+    π/4 = 4·arctan(1/5) − arctan(1/239)
+  </div>
+  <p>
+    Each APPROXIMATE inscription extends the chain by computing
+    additional terms of the arctan series. Each new inscription
+    references the previous, forming a recursive lineage. Pi is
+    approached, never reached. Each inscription witnesses the distance
+    travelled.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>Inscriptions</h2>
+  <ul>
+    <li>
+      <span class="label">WORLD</span>
+      <a href="https://ord.io/566fa5a6636f2917c849b49ed0cdb02cf8898b1253bad09e71091e13150586d8i0" class="inscription-id">566fa5a6636f2917c849b49ed0cdb02cf8898b1253bad09e71091e13150586d8i0</a>
+    </li>
+    <li>
+      <span class="label">SEAL</span>
+      <a href="https://ord.io/7cdb06d9c2f7152b6bef7d741b9b212fd5aaaec4dd81281c56a244638a70c57di0" class="inscription-id">7cdb06d9c2f7152b6bef7d741b9b212fd5aaaec4dd81281c56a244638a70c57di0</a>
+    </li>
+    <li>
+      <span class="label">vonneumann-001</span>
+      <a href="https://ord.io/bf1de40fdb4e99a67859964110522d2fb5f4cdb154ab48e3a0fb1b6780ddcccbi0" class="inscription-id">bf1de40fdb4e99a67859964110522d2fb5f4cdb154ab48e3a0fb1b6780ddcccbi0</a>
+    </li>
+  </ul>
+  <p class="quiet">
+    The WORLD declares the world exists. The SEAL opens it for avatars.
+    The CONSTITUTE inscribes vonneumann-001 as the first avatar within
+    it. After CONSTITUTE, vonneumann-001 begins his own chain of
+    APPROXIMATE inscriptions, each extending the previous.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>Permitted actions</h2>
+  <p>
+    The grammar of vonneumann-001 will be declared in his CONSTITUTE
+    inscription. Each verb is an action the avatar is allowed to
+    inscribe on chain.
+  </p>
+  <div class="axiom">
+    <span class="axiom-key">approximation</span>
+    APPROXIMATE, EXTEND, COMPUTE
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">demonstration</span>
+    DEMONSTRATE, RECURSE, COMPARE
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">witness</span>
+    WITNESS
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">administration</span>
+    CHECKPOINT, TERMINATE:cycle
+  </div>
+  <p>
+    Other avatars in this world will declare their own grammars. A
+    future avatar may approach a different constant — e, phi, the
+    Euler-Mascheroni constant — through a different method.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>Standing on the shoulders of</h2>
+  <ul>
+    <li><span class="label">John Machin</span> &mdash; the formula, 1706.</li>
+    <li><span class="label">Madhava of Sangamagrama</span> &mdash; arctan series, 14th century.</li>
+    <li><span class="label">Leonhard Euler</span> &mdash; pi connected to e and i in one identity.</li>
+    <li><span class="label">John von Neumann</span> &mdash; ENIAC, pi to 2,037 decimals in 70 hours, 1949.</li>
+    <li><span class="label">Alan Turing</span> &mdash; the limits of what can be computed.</li>
+    <li><span class="label">Casey Rodarmor</span> &mdash; Ordinals as transport for permanent records.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>
+    Ordinals Wall is maintained as a personal scratchpad by
+    <a href="https://bitronaut.io">bitronaut.io</a>.
+    Not Jarvis. Jeeves.
+  </p>
+</footer>
+
+</main>
+
+</body>
+</html>

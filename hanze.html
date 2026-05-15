@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Hanze</title>
+<meta name="description" content="Hanze as a second PACT substrate on OrdinalsWall.">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #777;
+    --line: #000;
+    --soft-line: #d7d7d7;
+    --bg-soft: #f6f6f6;
+    --accent: #16243f;
+    --font-mono: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 28px 16px 48px;
+  }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 0.16em; }
+  .page { max-width: 820px; margin: 0 auto; }
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .nav a { color: inherit; }
+  .masthead, .essay, .chain-card, .link-card, .footer {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead, .essay, .chain-card, .link-card { padding: 18px 0 20px; margin-bottom: 18px; }
+  .footer { padding-top: 18px; margin-top: 26px; }
+  .kicker, .subcopy, .notice, .meta-copy, .footer-copy, .meta-line, .small-note {
+    color: var(--muted);
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .masthead-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .subcopy {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .notice {
+    margin-top: 12px;
+    font-size: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--soft-line);
+  }
+  .essay p, .meta-copy { max-width: 70ch; }
+  .essay p { margin: 0 0 16px 0; }
+  .chain-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .chain-item {
+    border-left: 1px solid var(--soft-line);
+    padding-left: 12px;
+  }
+  .chain-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .chain-path {
+    font-size: 14px;
+    line-height: 1.7;
+    word-break: break-word;
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  li + li { margin-top: 6px; }
+  .link-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .link-card:hover .link-name { text-decoration: underline; }
+  .link-name {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 72ch;
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 12px 36px; }
+    h1 { font-size: 24px; }
+    .masthead-row { flex-direction: column; align-items: flex-start; }
+    .subcopy { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary">
+    <a href="/namespace.html">Namespace</a>
+    <span>|</span>
+    <a href="/world.html">World</a>
+    <span>|</span>
+    <a href="/avatar.html">Avatar</a>
+    <span>|</span>
+    <a href="/transition.html">Transition</a>
+    <span>|</span>
+    <a href="/hanze.html" aria-current="page">Hanze</a>
+    <span>|</span>
+    <a href="/about.html">About</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <div class="kicker"><a class="brand-link" href="/">Ordinals Wall</a></div>
+      <div class="subcopy">PACT AS EVENT LOG · BOUNDED LOCAL CHECKOUT</div>
+    </div>
+    <h1>Hanze — Pay-per-checked-claim</h1>
+    <div class="notice" id="page-notice">Reading <code>/data/hanze/atlas.json</code> and <code>/data/hanze/events.jsonl</code>…</div>
+  </header>
+
+  <main>
+    <section class="essay">
+      <p>Hanze is a small finite-game kernel for bounded economic events between avatars; UPL adjudicates, AtomGate maps status to action, PACT records.</p>
+      <p id="example-line">Wanderer buys a text summary from Scriba. Principal chain: scriba@hanze -> vasen_vof@kvk -> wiard_vasen@brp. UPL: checked. Action: mock_payment_release_allowed.</p>
+    </section>
+
+    <section class="chain-card" aria-labelledby="chain-heading">
+      <h2 id="chain-heading">Avatar chain</h2>
+      <div class="meta-copy">Live view of the MandateLink-style principal chain carried in the local Hanze atlas.</div>
+      <div class="chain-list" id="chain-list">
+        <div class="small-note">Loading chain data…</div>
+      </div>
+    </section>
+
+    <section class="essay">
+      <h2>Bounded non-claims</h2>
+      <ul>
+        <li>Hanze does not execute real payments.</li>
+        <li>Hanze does not claim legal finality.</li>
+        <li>Hanze does not claim real-world settlement finality.</li>
+        <li>Hanze only adjudicates bounded local claims under explicit witnesses.</li>
+      </ul>
+    </section>
+
+    <a class="link-card" href="/events.html">
+      <div class="link-name">Hanze events</div>
+      <div class="meta-copy">Read-only event table for the append-only Hanze log.</div>
+    </a>
+
+    <a class="link-card" href="/axioms.html">
+      <div class="link-name">Hanze axioms and theorems</div>
+      <div class="meta-copy">Finite-game axioms, proof obligations, and bounded non-claims.</div>
+    </a>
+
+    <section class="essay">
+      <p>Pay-per-checked-claim.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-copy">
+      Hanze is shown here as a second PACT substrate beside the existing Bitcoin-inscription read layer. No network fetch is used on this page.
+    </div>
+  </footer>
+</div>
+
+<script>
+  const ATLAS_URL = '/data/hanze/atlas.json';
+  const EVENTS_URL = '/data/hanze/events.jsonl';
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function parseJsonl(text) {
+    const events = [];
+    for (const line of String(text || '').split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      try {
+        events.push(JSON.parse(trimmed));
+      } catch (_error) {
+        // Ignore malformed lines on the landing page; the raw viewer handles them explicitly.
+      }
+    }
+    return events;
+  }
+
+  function avatarLabel(namespaceName, avatarName) {
+    return `${avatarName}@${namespaceName}`;
+  }
+
+  function resolveChain(namespaces, namespaceName, avatarName, maxDepth = 8) {
+    const chain = [];
+    let currentNamespace = namespaceName;
+    let currentAvatar = avatarName;
+    for (let depth = 0; depth < maxDepth; depth += 1) {
+      chain.push(avatarLabel(currentNamespace, currentAvatar));
+      const namespaceRecord = namespaces[currentNamespace];
+      const avatarRecord = namespaceRecord && namespaceRecord.avatars ? namespaceRecord.avatars[currentAvatar] : null;
+      if (!avatarRecord || !avatarRecord.principal) return chain;
+      currentNamespace = avatarRecord.principal.namespace;
+      currentAvatar = avatarRecord.principal.avatar;
+    }
+    return chain;
+  }
+
+  function chainCardHtml(title, chain) {
+    return `
+      <div class="chain-item">
+        <div class="chain-title">${escapeHtml(title)}</div>
+        <div class="chain-path">${chain.map((step) => escapeHtml(step)).join(' &rarr; ')}</div>
+      </div>`;
+  }
+
+  async function loadPage() {
+    const notice = document.getElementById('page-notice');
+    const chainList = document.getElementById('chain-list');
+    const exampleLine = document.getElementById('example-line');
+    try {
+      const atlasResponse = await fetch(ATLAS_URL, { cache: 'no-store' });
+      if (!atlasResponse.ok) throw new Error(`atlas HTTP ${atlasResponse.status}`);
+
+      const atlasPayload = await atlasResponse.json();
+      const namespaces = atlasPayload.namespaces || {};
+      const wandererChain = resolveChain(namespaces, 'hanze', 'wanderer');
+      const scribaChain = resolveChain(namespaces, 'hanze', 'scriba');
+
+      chainList.innerHTML = [
+        chainCardHtml('wanderer chain', wandererChain),
+        chainCardHtml('scriba chain', scribaChain)
+      ].join('');
+
+      let events = [];
+      let eventsNotice = 'events unavailable';
+      try {
+        const eventsResponse = await fetch(EVENTS_URL, { cache: 'no-store' });
+        if (eventsResponse.ok) {
+          events = parseJsonl(await eventsResponse.text());
+          eventsNotice = `${events.length} event(s)`;
+        } else if (eventsResponse.status === 404) {
+          eventsNotice = 'no events yet';
+        } else {
+          eventsNotice = `events HTTP ${eventsResponse.status}`;
+        }
+      } catch (error) {
+        eventsNotice = error instanceof Error ? error.message : String(error);
+      }
+
+      if (events.length > 0) {
+        const latest = events[events.length - 1];
+        const chain = resolveChain(namespaces, latest.namespace || 'hanze', latest.avatar || 'scriba');
+        exampleLine.textContent =
+          `Wanderer buys a text summary from Scriba. Principal chain: ${chain.join(' -> ')}. UPL: ${latest.judgment?.status || 'checked'}. Action: ${latest.action?.effect || 'mock_payment_release_allowed'}.`;
+      }
+
+      notice.innerHTML = `Loaded <code>${escapeHtml(ATLAS_URL)}</code> · <code>${escapeHtml(EVENTS_URL)}</code>: ${escapeHtml(eventsNotice)}.`;
+    } catch (error) {
+      chainList.innerHTML = '<div class="small-note">Chain data unavailable.</div>';
+      notice.textContent = `Hanze view unavailable · ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+
+  loadPage();
+</script>
+</body>
+</html>

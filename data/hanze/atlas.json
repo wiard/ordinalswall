@@ -1,0 +1,51 @@
+{
+  "namespaces": {
+    "brp": {
+      "avatars": {
+        "wiard_vasen": {
+          "principal": null,
+          "registered_name": "Wiard Vasen"
+        }
+      },
+      "namespace": "brp",
+      "world": "nl_civil_registry"
+    },
+    "hanze": {
+      "avatars": {
+        "scriba": {
+          "principal": {
+            "avatar": "vasen_vof",
+            "namespace": "kvk"
+          },
+          "role": "seller",
+          "services": [
+            "text_summary",
+            "transcription"
+          ]
+        },
+        "wanderer": {
+          "principal": {
+            "avatar": "vasen_vof",
+            "namespace": "kvk"
+          },
+          "role": "buyer"
+        }
+      },
+      "namespace": "hanze",
+      "world": "agentic_marketplace"
+    },
+    "kvk": {
+      "avatars": {
+        "vasen_vof": {
+          "principal": {
+            "avatar": "wiard_vasen",
+            "namespace": "brp"
+          },
+          "registered_name": "Vasen Vof"
+        }
+      },
+      "namespace": "kvk",
+      "world": "nl_business_registry"
+    }
+  }
+}

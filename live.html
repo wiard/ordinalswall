@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Live</title>
+<meta name="description" content="Interactive view of the four-layer Ordinalswall stack — facts, relations, rules, and the derivations that follow.">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .top-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .top-nav a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top-nav a[aria-current=page] {
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .top-nav .sep { margin: 0 8px; color: #666; }
+  .sub-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 24px 0 24px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .sub-nav a {
+    color: #999;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sub-nav a:hover { color: #000; }
+  .sub-nav a[aria-current=page] {
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .sub-nav .sep { margin: 0 8px; color: #999; }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 120px 24px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 32px 0;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.01em;
+  }
+  header .lead {
+    font-size: 15px;
+    margin: 0;
+  }
+  section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 16px 0; }
+  a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration: none; }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+  ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+  }
+  ul li:last-child { border-bottom: none; }
+  .label {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  .quiet {
+    color: #666;
+    font-size: 12px;
+  }
+  .axiom {
+    padding: 8px 0;
+  }
+  .axiom-key {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  code {
+    font: inherit;
+    font-size: 12px;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    word-break: break-all;
+  }
+  .inscription-id {
+    font-size: 11px;
+    word-break: break-all;
+    display: inline-block;
+    color: #000;
+  }
+  .formula {
+    font-size: 13px;
+    background: #f4f4f4;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-left: 2px solid #000;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 16px;
+    border-top: 1px solid #000;
+    font-size: 12px;
+    color: #666;
+  }
+  footer a { color: #666; }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    main { padding: 40px 16px 80px 16px; }
+    .top-nav { padding: 16px 16px 0 16px; font-size: 11px; letter-spacing: 0.04em; }
+    .top-nav .sep { margin: 0 4px; }
+    .sub-nav { padding: 6px 16px 0 16px; font-size: 9px; }
+    header h1 { font-size: 22px; }
+    header .lead { font-size: 14px; }
+    .label { min-width: 100px; }
+    .axiom-key { min-width: 100px; }
+    .inscription-id, code, pre { word-break: break-all; overflow-wrap: anywhere; }
+    ul li .label { display: block; min-width: 0; margin-bottom: 2px; }
+  }
+</style>
+<style>
+  .ow-node {
+    background: #fff;
+    border: 0.5px solid #d7d7d7;
+    border-radius: 4px;
+    padding: 10px 12px;
+    text-align: center;
+    font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #000;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .ow-node:hover { border-color: #16243f; }
+  .ow-node.selected {
+    background: #16243f;
+    color: #fff;
+    border-color: #16243f;
+  }
+  .ow-node.selected .ow-sub { color: #d7d7d7; }
+  .ow-node.related {
+    background: #f6f6f6;
+    border-color: #16243f;
+  }
+  .ow-node.dimmed { opacity: 0.25; }
+  .ow-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #777;
+    margin: 0 0 8px;
+  }
+  .ow-sub {
+    font-size: 11px;
+    color: #777;
+    margin-top: 4px;
+  }
+  .ow-title { font-weight: 500; }
+  .ow-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .ow-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .ow-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+  .ow-rule-row { display: flex; justify-content: center; margin-bottom: 20px; }
+  .ow-rule-row .ow-node { width: 75%; }
+  #ow-detail {
+    background: #f6f6f6;
+    border-radius: 4px;
+    padding: 14px 16px;
+    min-height: 56px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.55;
+  }
+  @media (max-width: 600px) {
+    .ow-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .ow-rule-row .ow-node { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Primary">
+  <a href="/namespace.html">Namespace</a>
+  <span class="sep">|</span>
+  <a href="/world.html">World</a>
+  <span class="sep">|</span>
+  <a href="/avatar.html">Avatar</a>
+  <span class="sep">|</span>
+  <a href="/transition.html">Transition</a>
+  <span class="sep">|</span>
+  <a href="/about.html">About</a>
+</nav>
+<nav class="sub-nav" aria-label="Secondary">
+  <a href="/" style="color: #b32020;">Home</a>
+  <span class="sep">|</span>
+  <a href="/astrology.html">Astrology</a>
+  <span class="sep">|</span>
+  <a href="/mathematics.html">Mathematics</a>
+  <span class="sep">|</span>
+  <a href="/rules.html">Rules</a>
+  <span class="sep">|</span>
+  <a href="/live.html" aria-current="page">Live</a>
+  <span class="sep">|</span>
+  <a href="/theory.html">Theory</a>
+  <span class="sep">|</span>
+  <a href="/protocols.html">Protocols</a>
+</nav>
+
+<main>
+
+<header>
+  <div class="eyebrow"><a class="brand-link" href="/">ordinals wall</a></div>
+  <h1>Live</h1>
+  <p class="lead">Four protocols on chain. Click any element to see how the layers connect.</p>
+</header>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">What you see here</div>
+  <p>The Ordinalswall is built in four layers, all of them on Bitcoin.</p>
+  <p><strong>PACT</strong> declares the avatars — the entities the wall is about. <strong>KINSHIP</strong> and <strong>LINEAGE</strong> declare relations between them. <strong>RULES</strong> declare what may be inferred from those relations. The fourth layer, at the top, is what follows — the <em>derivations</em> a reader can compute from what is on chain.</p>
+  <p>Click any element below. The connected elements light up. The detail panel explains what the selection is, what supports it, and what depends on it. The wall reads back to you.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="ow-label">Derivations · what follows</div>
+  <div class="ow-grid-3">
+    <div class="ow-node" data-id="d-wf" data-related="a-w,a-f,k-1,r-1">
+      <div class="ow-title">related(W, F)</div>
+      <div class="ow-sub">derived, not inscribed</div>
+    </div>
+    <div class="ow-node" data-id="d-fv" data-related="a-f,a-v,k-1,r-1">
+      <div class="ow-title">related(F, V)</div>
+      <div class="ow-sub">derived, not inscribed</div>
+    </div>
+    <div class="ow-node" data-id="d-wv" data-related="a-w,a-v,k-1,r-1">
+      <div class="ow-title">related(W, V)</div>
+      <div class="ow-sub">derived, not inscribed</div>
+    </div>
+  </div>
+
+  <div class="ow-label">Rules · what may be inferred</div>
+  <div class="ow-rule-row">
+    <div class="ow-node" data-id="r-1" data-related="k-1,d-wf,d-fv,d-wv">
+      <div class="ow-title">kinship-implies-relation</div>
+      <div class="ow-sub">IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)</div>
+    </div>
+  </div>
+
+  <div class="ow-label">Relations · kinship and lineage</div>
+  <div class="ow-grid-2">
+    <div class="ow-node" data-id="k-1" data-related="a-w,a-f,a-v,d-wf,d-fv,d-wv,r-1">
+      <div class="ow-title">KINSHIP</div>
+      <div class="ow-sub">three avatars in mutual kin</div>
+    </div>
+    <div class="ow-node" data-id="l-1" data-related="">
+      <div class="ow-title">LINEAGE</div>
+      <div class="ow-sub">acknowledges BST</div>
+    </div>
+  </div>
+
+  <div class="ow-label">PACT · avatars on chain</div>
+  <div class="ow-grid-4">
+    <div class="ow-node" data-id="a-w" data-related="k-1,d-wf,d-wv,r-1">
+      <div class="ow-title">Wanderer</div>
+      <div class="ow-sub">open-field</div>
+    </div>
+    <div class="ow-node" data-id="a-f" data-related="k-1,d-wf,d-fv,r-1">
+      <div class="ow-title">Forecaster</div>
+      <div class="ow-sub">ordinals</div>
+    </div>
+    <div class="ow-node" data-id="a-v" data-related="k-1,d-fv,d-wv,r-1">
+      <div class="ow-title">vonNeumann</div>
+      <div class="ow-sub">mathematics</div>
+    </div>
+    <div class="ow-node" data-id="a-a" data-related="">
+      <div class="ow-title">Auditor</div>
+      <div class="ow-sub">openclaw</div>
+    </div>
+  </div>
+
+  <div id="ow-detail">Click any element above to see how the layers connect.</div>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">A note on what is on chain</div>
+  <p>The four avatars, the KINSHIP, the LINEAGE, and the rule are all inscribed on Bitcoin mainnet. Each has an inscription identifier; click any element above and the detail panel will name it. The three derivations at the top are <em>not</em> inscribed. They are computed deterministically from the chain by anyone running a reader, and they will give every reader the same answer for as long as Bitcoin runs.</p>
+  <p>This page is a snapshot. As more inscriptions arrive — more avatars, more kinships, more rules — the layers will grow. The next version of this page will fetch the state from a live reader endpoint, so the wall updates itself.</p>
+</section>
+
+<footer>
+  <p>
+    Ordinals Wall is maintained as a personal scratchpad by
+    <a href="https://bitronaut.io">bitronaut.io</a>.
+    Not Jarvis. Jeeves.
+  </p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var details = {
+    'd-wf': 'related(Wanderer, Forecaster) — derived by applying kinship-implies-relation to the KINSHIP declaration. Not on chain; computed deterministically by any reader.',
+    'd-fv': 'related(Forecaster, vonNeumann) — derived by applying kinship-implies-relation to the KINSHIP declaration. Not on chain; computed deterministically by any reader.',
+    'd-wv': 'related(Wanderer, vonNeumann) — derived by applying kinship-implies-relation to the KINSHIP declaration. Not on chain; computed deterministically by any reader.',
+    'r-1': 'The first RULE inscription on chain. Inscribed May 4, 2026 as 3e72086f88d791f5122e1cb0bab0727761ec2462ef4badf93dcd60a93e89840fi0. Pure Datalog form. Anyone may inscribe their own rule.',
+    'k-1': 'KINSHIP declaration. Links Wanderer-001, Forecaster-001 and vonNeumann-001 across three different namespaces. Inscribed May 2, 2026 as 93e3474b69a0ab2ef65af0458f805d1e0985d3e5c4dbb25d311028c8a9790557i0.',
+    'l-1': 'LINEAGE recognition. Acknowledges Bitoshi Blockamoto and Bitmap Signal Theory as ontological precedent to PACT. Inscribed May 3, 2026 as dafd8748c37b914866a28a23a30be645693382c1fccd5bcc6dd750b59f6843bfi0.',
+    'a-w': 'Wanderer-001 — avatar in pact-semantics/open-field. The first PACT avatar on chain. Sat 1168224522821204.',
+    'a-f': 'Forecaster-001 — avatar in pact-semantics/ordinals. Reasons over astrological structure.',
+    'a-v': 'vonNeumann-001 — avatar in pact-semantics/mathematics. Reasons over mathematical foundations.',
+    'a-a': 'Auditor-001 — avatar in agents/openclaw. Has no kinships yet, so no derivations involve it. The wall does not require activity; it allows it.'
+  };
+  var nodes = document.querySelectorAll('.ow-node');
+  var detail = document.getElementById('ow-detail');
+  var current = null;
+  function clearAll(){
+    nodes.forEach(function(n){
+      n.classList.remove('selected');
+      n.classList.remove('related');
+      n.classList.remove('dimmed');
+    });
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var id = n.getAttribute('data-id');
+      if (current === id){
+        clearAll();
+        current = null;
+        detail.textContent = 'Click any element above to see how the layers connect.';
+        return;
+      }
+      clearAll();
+      current = id;
+      n.classList.add('selected');
+      var rel = (n.getAttribute('data-related') || '').split(',').filter(Boolean);
+      var relSet = {};
+      rel.forEach(function(r){ relSet[r] = true; });
+      nodes.forEach(function(o){
+        if (o.getAttribute('data-id') === id) return;
+        o.classList.add(relSet[o.getAttribute('data-id')] ? 'related' : 'dimmed');
+      });
+      detail.textContent = details[id] || '';
+    });
+  });
+})();
+</script>
+</body>
+</html>

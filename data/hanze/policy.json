@@ -1,0 +1,15 @@
+{
+  "policy_id": "hanze.checkout.v0.1",
+  "description": "pi: Sigma -> Actions for the Hanze marketplace. Total over the canonical 9-status UPL vocabulary.",
+  "mapping": {
+    "unsupported":    "no_action",
+    "bounded":        "human_approval_required",
+    "incomplete":     "blocked_missing_witnesses",
+    "pending_check":  "hold_pending_check",
+    "checked":        "mock_payment_release_allowed",
+    "failed":         "mock_payment_denied",
+    "contradicted":   "mock_payment_denied_contradicted",
+    "inconclusive":   "mock_payment_hold",
+    "out_of_scope":   "mock_payment_denied_out_of_scope"
+  }
+}

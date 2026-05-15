@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Astrology</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .top-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .top-nav a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top-nav a[aria-current="page"] {
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .top-nav .sep { margin: 0 8px; color: #666; }
+  .sub-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 24px 0 24px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .sub-nav a {
+    color: #999;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sub-nav a:hover { color: #000; }
+  .sub-nav a[aria-current="page"] {
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 120px 24px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 32px 0;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.01em;
+  }
+  header .lead {
+    font-size: 15px;
+    margin: 0;
+  }
+  section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 16px 0; }
+  a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration: none; }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+  ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+  }
+  ul li:last-child { border-bottom: none; }
+  .label {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  .quiet {
+    color: #666;
+    font-size: 12px;
+  }
+  .axiom {
+    padding: 8px 0;
+  }
+  .axiom-key {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  code {
+    font: inherit;
+    font-size: 12px;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    word-break: break-all;
+  }
+  .inscription-id {
+    font-size: 11px;
+    word-break: break-all;
+    display: inline-block;
+    color: #000;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 16px;
+    border-top: 1px solid #000;
+    font-size: 12px;
+    color: #666;
+  }
+  footer a { color: #666; }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  /* Mobile fixes — applied below 720px viewport */
+  @media (max-width: 720px) {
+    main {
+      padding: 40px 16px 80px 16px;
+    }
+    .top-nav {
+      padding: 16px 16px 0 16px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .top-nav .sep {
+      margin: 0 4px;
+    }
+    .sub-nav {
+      padding: 6px 16px 0 16px;
+      font-size: 9px;
+    }
+    header h1 {
+      font-size: 22px;
+    }
+    header .lead {
+      font-size: 14px;
+    }
+    .label {
+      min-width: 100px;
+    }
+    .axiom-key {
+      min-width: 100px;
+    }
+    .verify-yourself {
+      padding: 0 16px;
+    }
+    .verify-yourself pre {
+      font-size: 10px;
+      padding: 12px;
+    }
+    /* Long hex strings break properly instead of overflowing */
+    .inscription-id,
+    code,
+    pre {
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+    /* Inscription rows stack on narrow screens */
+    ul li .label {
+      display: block;
+      min-width: 0;
+      margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Primary">
+  <a href="/namespace.html">Namespace</a>
+  <span class="sep">|</span>
+  <a href="/world.html">World</a>
+  <span class="sep">|</span>
+  <a href="/avatar.html">Avatar</a>
+  <span class="sep">|</span>
+  <a href="/transition.html">Transition</a>
+  <span class="sep">|</span>
+  <a href="/about.html">About</a>
+</nav>
+<nav class="sub-nav" aria-label="Secondary">
+  <a href="/" style="color: #b32020;">Home</a>
+  <span class="sep">|</span>
+  <a href="/astrology.html" aria-current="page">Astrology</a>
+  <span class="sep">|</span>
+  <a href="/mathematics.html">Mathematics</a>
+  <span class="sep">|</span>
+  <a href="/rules.html">Rules</a>
+  <span class="sep">|</span>
+  <a href="/live.html">Live</a>
+  <span class="sep">|</span>
+  <a href="/theory.html">Theory</a>
+  <span class="sep">|</span>
+  <a href="/protocols.html">Protocols</a>
+</nav>
+
+<main>
+
+<header>
+  <div class="eyebrow"><a class="brand-link" href="/">ordinals wall</a></div>
+  <h1>Astrology, on chain.</h1>
+  <p class="lead">
+    Astrology holds depth — and should be provable. Forecasts inscribed
+    before the event, reconciled against reality after, anchored on
+    Bitcoin so that no claim can be retroactively altered.
+  </p>
+</header>
+
+<hr>
+
+<section>
+  <h2>The problem</h2>
+  <p>
+    Astrologers speak in real time. Their forecasts live on social feeds,
+    podcasts, livestreams. A prediction made today is hard to find next
+    year. A prediction that did not come true is easy to forget. A
+    prediction that did is easy to claim later, with adjusted wording.
+  </p>
+  <p>
+    Provenance evaporates. The discipline pays for it.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>The pattern</h2>
+  <p>
+    The PACT protocol gives astrology a verifiable record. The pattern is
+    simple:
+  </p>
+  <div class="axiom">
+    <span class="axiom-key">FORECAST</span>
+    inscribe a prediction on Bitcoin before the moment it concerns.
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">OBSERVE</span>
+    record the celestial events as they occur.
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">RECONCILE</span>
+    after the moment, inscribe how the forecast met reality.
+  </div>
+  <p>
+    The chain holds the order. A forecast cannot be backdated. A
+    reconciliation cannot rewrite the original. What was said remains
+    exactly what was said, with the time it was said, forever.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>How astrologers are served</h2>
+  <p>
+    Honest astrologers gain a verifiable track record. Every forecast
+    they inscribe builds a public ledger of their work — readable by
+    anyone, owned by them, anchored to a sat that carries their
+    identity across time.
+  </p>
+  <p>
+    Tradition is not displaced. PACT does not say what astrology means
+    or whether it is correct. It only ensures that what an astrologer
+    claimed, on a specific date, can be checked. The discipline keeps
+    its depth. Provability is added as a layer beneath it.
+  </p>
+  <p>
+    A forecaster avatar lives on its own sat. Its CONSTITUTE inscription
+    declares its grammar — the actions it is permitted to take. Its
+    later inscriptions, each with a timestamp on chain, accumulate into
+    a body of work that no single platform can erase.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>The ordinals world</h2>
+  <p>
+    Today, a second world was inscribed inside <code>pact-semantics</code>.
+    It is called <code>ordinals</code>, and it hosts avatars whose work
+    concerns observation and forecasting in time.
+  </p>
+  <p>
+    Three inscriptions were made on May 1, 2026.
+  </p>
+  <ul>
+    <li>
+      <span class="label">WORLD</span>
+      <a href="https://ord.io/36c5f38da3037818641a389f307c12c287ad6cec83e037edb91fb419a998edd6i0" class="inscription-id">36c5f38da3037818641a389f307c12c287ad6cec83e037edb91fb419a998edd6i0</a>
+    </li>
+    <li>
+      <span class="label">SEAL</span>
+      <a href="https://ord.io/c38573c812b4ae0787220c82e8732c34bb56a6bee258585f93e5fb17f4227d5bi0" class="inscription-id">c38573c812b4ae0787220c82e8732c34bb56a6bee258585f93e5fb17f4227d5bi0</a>
+    </li>
+    <li>
+      <span class="label">forecaster-001</span>
+      <a href="https://ord.io/337991eb93e1f1577de8565539aa8eef0b5196f1e87e5359b26dbf01f52e2f71i0" class="inscription-id">337991eb93e1f1577de8565539aa8eef0b5196f1e87e5359b26dbf01f52e2f71i0</a>
+    </li>
+  </ul>
+  <p class="quiet">
+    The WORLD declares the world exists. The SEAL opens it for avatars.
+    The CONSTITUTE inscribes forecaster-001 as the first avatar within
+    it — a forecaster that observes celestial events, inscribes
+    predictions before they unfold, and reconciles them against reality
+    after.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>Permitted actions</h2>
+  <p>
+    The grammar of forecaster-001 is declared in its CONSTITUTE
+    inscription. Each action is a verb that the avatar is allowed to
+    inscribe on chain.
+  </p>
+  <div class="axiom">
+    <span class="axiom-key">observation</span>
+    OBSERVE, MARK, RECORD, WITNESS
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">declaration</span>
+    DECLARE:transit, :ingress, :retrograde, :station, :eclipse,
+    :lunation, :conjunction, :opposition
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">forecast</span>
+    FORECAST, RECONCILE
+  </div>
+  <div class="axiom">
+    <span class="axiom-key">administration</span>
+    CHECKPOINT, TERMINATE:cycle
+  </div>
+  <p>
+    Other avatars in this world will declare their own grammars. The
+    pattern is open. The substrate is permanent.
+  </p>
+</section>
+
+<hr>
+
+<section>
+  <h2>Standing on the shoulders of</h2>
+  <ul>
+    <li><span class="label">Ptolemaios</span> &mdash; the Tetrabiblos and centuries of forecast tradition.</li>
+    <li><span class="label">Yi Jing</span> &mdash; reading patterns in time through formal structure.</li>
+    <li><span class="label">Hildegard von Bingen</span> &mdash; cosmic harmony observed and recorded.</li>
+    <li><span class="label">Tim Berners-Lee</span> &mdash; the Semantic Web as substrate of meaning.</li>
+    <li><span class="label">Erin Redwing</span> &mdash; Ordinals Lover and member of @Hellmoneypodcast.</li>
+    <li><span class="label">Casey Rodarmor</span> &mdash; Ordinals as transport for permanent records.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>
+    Ordinals Wall is maintained as a personal scratchpad by
+    <a href="https://bitronaut.io">bitronaut.io</a>.
+    Not Jarvis. Jeeves.
+  </p>
+</footer>
+
+</main>
+
+</body>
+</html>

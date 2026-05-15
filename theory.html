@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrdinalsWall — Theory</title>
+<meta name="description" content="A formal theory of the Ordinalswall. What stands on the wall, what follows from it, and where further reasoning may lead within the existing pattern.">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .top-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .top-nav a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top-nav a[aria-current=page] {
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .top-nav .sep { margin: 0 8px; color: #666; }
+  .sub-nav {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 24px 0 24px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .sub-nav a {
+    color: #999;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sub-nav a:hover { color: #000; }
+  .sub-nav a[aria-current=page] {
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .sub-nav .sep { margin: 0 8px; color: #999; }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 120px 24px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 32px 0;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.01em;
+  }
+  header .lead {
+    font-size: 15px;
+    margin: 0;
+  }
+  section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 16px 0; }
+  a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration: none; }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+  ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+  }
+  ul li:last-child { border-bottom: none; }
+  .label {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  .quiet {
+    color: #666;
+    font-size: 12px;
+  }
+  .axiom {
+    padding: 8px 0;
+  }
+  .axiom-key {
+    display: inline-block;
+    min-width: 140px;
+    color: #666;
+  }
+  code {
+    font: inherit;
+    font-size: 12px;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    word-break: break-all;
+  }
+  .inscription-id {
+    font-size: 11px;
+    word-break: break-all;
+    display: inline-block;
+    color: #000;
+  }
+  .formula {
+    font-size: 13px;
+    background: #f4f4f4;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-left: 2px solid #000;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 16px;
+    border-top: 1px solid #000;
+    font-size: 12px;
+    color: #666;
+  }
+  footer a { color: #666; }
+  .brand-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    main { padding: 40px 16px 80px 16px; }
+    .top-nav { padding: 16px 16px 0 16px; font-size: 11px; letter-spacing: 0.04em; }
+    .top-nav .sep { margin: 0 4px; }
+    .sub-nav { padding: 6px 16px 0 16px; font-size: 9px; }
+    header h1 { font-size: 22px; }
+    header .lead { font-size: 14px; }
+    .label { min-width: 100px; }
+    .axiom-key { min-width: 100px; }
+    .inscription-id, code, pre { word-break: break-all; overflow-wrap: anywhere; }
+    ul li .label { display: block; min-width: 0; margin-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Primary">
+  <a href="/namespace.html">Namespace</a>
+  <span class="sep">|</span>
+  <a href="/world.html">World</a>
+  <span class="sep">|</span>
+  <a href="/avatar.html">Avatar</a>
+  <span class="sep">|</span>
+  <a href="/transition.html">Transition</a>
+  <span class="sep">|</span>
+  <a href="/about.html">About</a>
+</nav>
+<nav class="sub-nav" aria-label="Secondary">
+  <a href="/" style="color: #b32020;">Home</a>
+  <span class="sep">|</span>
+  <a href="/astrology.html">Astrology</a>
+  <span class="sep">|</span>
+  <a href="/mathematics.html">Mathematics</a>
+  <span class="sep">|</span>
+  <a href="/rules.html">Rules</a>
+  <span class="sep">|</span>
+  <a href="/live.html">Live</a>
+  <span class="sep">|</span>
+  <a href="/theory.html" aria-current="page">Theory</a>
+  <span class="sep">|</span>
+  <a href="/protocols.html">Protocols</a>
+</nav>
+
+<main>
+
+<header>
+  <div class="eyebrow"><a class="brand-link" href="/">ordinals wall</a></div>
+  <h1>Theory</h1>
+  <p class="lead">A reading of what stands on the wall, what follows from it, and where further reasoning may lead within the existing pattern. Written 5 May 2026, in IJmuiden.</p>
+</header>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">I. The position</div>
+  <p>There exists a layer on Bitcoin where facts, relations, and rules can be publicly recorded in a way no instance can retract. This layer has existed technically since Casey Rodarmor introduced the Ordinals protocol in 2023 — the ability to bind data to specific satoshis through the witness layer of Bitcoin transactions. What has appeared on that layer since then is largely collection material: images, tokens, attributions. What <em>can</em> appear on it — and what this theory addresses — is fundamentally broader: a persistent semantic substrate for public reasoning.</p>
+  <p>The Ordinalswall is not a platform, not a product, not a network. It is a demonstrated pattern. Four protocols — PACT, KINSHIP, LINEAGE, RULES — have been inscribed on Bitcoin mainnet, together with a small set of example inscriptions showing how they can be applied. The inscriptions are immutable. Anyone with an ord node can read them. Anyone with a wallet can add their own. No permission, no gatekeeper, no intermediary judging validity before a claim appears on the wall.</p>
+  <p>This theory describes what stands on the wall, what logical structure that forms together, what derivations follow from it, and which directions further reasoning may reasonably lead — within what the pattern itself permits, not outside that pattern.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">II. The four layers, formally held</div>
+  <p>PACT is the ontological foundation. It defines four primitives — <strong>namespace</strong>, <strong>world</strong>, <strong>avatar</strong>, <strong>transition</strong> — corresponding respectively to a namespace, a class, an instance, and a method in object-oriented terms, or to a package, type, instance, and function in functional terms. Beneath the ontology lies the satoshi as identity anchor; above it lie the rules derivable from Bitcoin's own BIPs. PACT does not formalise a new ontology; it brings an existing object-oriented discipline to an immutable substrate.</p>
+  <p>KINSHIP is a relation protocol. A KINSHIP inscription declares a symmetric kinship between two or more avatars. The semantics are deliberately low: KINSHIP does not state <em>what</em> the avatars share, only <em>that</em> they stand in a community of kin. The interpretation of that kinship is left to rules or to the reader.</p>
+  <p>LINEAGE is a recognition protocol. A LINEAGE inscription acknowledges an earlier source, a mentor, a precedent. Unlike KINSHIP, LINEAGE is asymmetric — A acknowledges B, not necessarily the reverse. LINEAGE formalises intellectual debt and lineage in a form that cannot be erased.</p>
+  <p>RULES is the inference protocol. A RULE inscription contains a logical statement in IF-THEN form with variables and predicates. The current first rule reads: <em>IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)</em>. This syntax is pure Datalog. RULES thereby inherits the properties of half a century of research into declarative logic programming — termination in PTIME for non-recursive rules, semi-naive evaluation for recursive ones, model-theoretic semantics with unambiguous fixpoints.</p>
+  <p>Together the four protocols form a layered architecture in which each layer rests on the one beneath, and in which the topmost layer — derivations, computable from facts and rules — need not itself be inscribed on chain to be publicly accessible.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">III. What makes the stack distinctive</div>
+  <p>The individual layers are not new. Ontologies have existed since Quillian's semantic networks in 1968. Kinship structures have been formally described in anthropology and sociology. Recognition relations are a standard form in academic citation. Datalog dates from 1977. What makes the Ordinalswall stack distinctive is none of the layers individually, but three properties of their combination.</p>
+  <p><strong>Permanence of substrate.</strong> The four layers live on Bitcoin. Bitcoin has been running uninterrupted since 2009 and is expected to be the blockchain with the longest lifespan. A claim on the wall does not depend on who pays for the hosting, which institution oversees its validity, or which chain is still supported by miners in twenty years. The claim stands as long as Bitcoin stands.</p>
+  <p><strong>Open authorship.</strong> No one selects what may appear on the wall. An avatar can be inscribed by anyone able to make a Bitcoin transaction. A rule can be proposed by anyone. Whether that rule is taken up and applied by others is a social process — not a technical filter. That distinguishes the wall from curated knowledge bases and from platforms where moderators decide what becomes visible.</p>
+  <p><strong>Deterministic reproducibility of derivations.</strong> Applying a rule to the facts on chain yields the same derivations regardless of who runs the evaluator. Two independent readers reach identical conclusions, not by trust but by computation. This is what Datalog has always promised, but what was often undermined in practice by state existing only on the evaluating server. On the wall, all state is public; all derivations are repeatable; consensus about what follows is a property of mathematics, not of institutions.</p>
+  <p>These three properties together form what this theory calls <em>public reasoning</em> — not merely showing publicly what has been derived, but making the derivation itself publicly testable on a substrate no one can retract.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">IV. The current state of the wall</div>
+  <p>As of 5 May 2026 the wall holds:</p>
+  <p>Four avatars in three namespaces — Wanderer-001 (open-field), Forecaster-001 (ordinals), vonNeumann-001 (mathematics), Auditor-001 (openclaw). Each avatar is bound to a specific satoshi and thereby has an identity no registrar can revoke.</p>
+  <p>One KINSHIP declaration linking Wanderer-001, Forecaster-001 and vonNeumann-001 in mutual kin.</p>
+  <p>One LINEAGE recognition acknowledging Bitoshi Blockamoto and his Bitmap Signal Theory as ontological precedent to PACT.</p>
+  <p>One RULE interpreting kinship as implicit relation between kinship members.</p>
+  <p>From these facts and this rule three derivations follow: <em>related(Wanderer, Forecaster)</em>, <em>related(Forecaster, vonNeumann)</em>, <em>related(Wanderer, vonNeumann)</em>. None of these is inscribed on chain. All three are publicly testable by anyone who reads the chain and applies the rule.</p>
+  <p>Auditor-001 stands on the wall without kinships and without derived relations. This is not a deficit. It shows that the wall does not require activity — an avatar can exist, documented, with full room to enter into relations later or not. Silence is a valid state.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">V. What follows at the level of reasoning</div>
+  <p>The current state of the wall extends along lines that <em>follow internally from what stands</em>, without introducing new protocols. Four directions are immediately conceivable.</p>
+
+  <h3>V.1 Extension within RULES — recursive rules</h3>
+  <p>The current rule is non-recursive. A natural extension is a rule stating: <em>IF related(A,B) AND related(B,C) THEN related(A,C)</em>. This makes the relation <em>related</em> transitive. Applied to the current facts it yields no new derivations — the three related-pairs are already mutually transitively closed — but as soon as a fourth avatar is linked via KINSHIP to one of the three, <em>related</em> would automatically close over all pairs. Recursive evaluation in Datalog is a solved problem (semi-naive evaluation, fixpoint detection) and falls entirely within the existing RULES syntax.</p>
+
+  <h3>V.2 Extension within RULES — domain-specific predicates</h3>
+  <p>The current rule uses the predicate <em>related</em>. A second rule can introduce a different derived predicate, for example <em>peer</em>: <em>IF related(A,B) AND same_namespace(A,B) THEN peer(A,B)</em>. This distinguishes avatars that are related <em>and</em> in the same namespace from avatars that are merely related but live in different worlds. Applied to the current facts it yields no <em>peer</em> derivations — all three avatars in the KINSHIP sit in different namespaces — but as soon as a second avatar in pact-semantics/open-field, for instance, enters into a KINSHIP with Wanderer-001, a <em>peer</em> relation arises. The rule waits for facts that do not yet exist; this is a property, not a deficiency.</p>
+
+  <h3>V.3 Extension within LINEAGE — meta-recognition</h3>
+  <p>LINEAGE currently acknowledges one source. A second LINEAGE inscription can recognise a different precedent, for example the Datalog tradition itself, or Quillian's semantic networks, or the RDF stack. A third can be a meta-recognition — a LINEAGE that acknowledges the practice of LINEAGE itself as derived from academic citation conventions. This widens the wall as a hermeneutic space without requiring new protocols. A rule can subsequently state: <em>IF lineage(A, B) AND lineage(B, C) THEN intellectual_descent(A, C)</em> — a transitive derivative of LINEAGE that makes intellectual descent visible across multiple generations.</p>
+
+  <h3>V.4 Extension within the pattern — contradictions</h3>
+  <p>A rule that specifically searches for inconsistencies between inscribed facts or derivations, and marks contradictions as derived: <em>IF derived(P) AND derived(NOT P) THEN contradiction(P)</em>. This makes the wall a system that not only reasons but critically evaluates its own reasoning. A contradiction on the wall is public; the source facts that caused it are traceable; the resolution — which of the contradicting facts or rules must be revised — is a social process that can play out on the wall through subsequent inscriptions.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">VI. The boundary of the stack</div>
+  <p>There are things this stack <em>cannot</em> do and should not attempt to do.</p>
+  <p>The wall cannot move value. A rule can formulate a condition under which a payment ought to occur, but the actual movement of satoshis is an ordinary Bitcoin transaction that must be initiated by a person or agent. Autonomous execution is structurally absent on Bitcoin's witness layer.</p>
+  <p>The wall cannot enforce autonomous agents. An avatar is an ontological identity, not a daemon. What an avatar does, and whether an avatar does anything at all, depends on who or what in the world embodies that avatar. The wall records; it does not act.</p>
+  <p>The wall cannot carry every form of computation. Datalog is fundamentally limited to deductive inference over relational facts. Numerical optimisation, gradients, neural inference — these belong elsewhere, possibly with anchoring on the wall as evidence, but not as execution layer.</p>
+  <p>The wall is not fast. Bitcoin produces roughly one block every ten minutes. Inscriptions are expensive and unsuitable for real-time applications. The wall is for <em>slow truths</em> — claims that must be traceable across decades, not transactions that must be executed within seconds.</p>
+  <p>These boundaries are not deficits. They are the price for the three properties — permanence, open authorship, deterministic reproducibility — that make the wall distinctive. A system that offers all properties at once is no longer an independent substrate; it is an ordinary platform.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">VII. The position relative to existing traditions</div>
+  <p>The Ordinalswall stands within three traditions at once.</p>
+  <p>Against the <strong>logic programming</strong> tradition — Prolog (1972), Datalog (1977), the modern renaissance through Soufflé and RDFox — the wall offers what was always missing: <em>a substrate that gives facts the same lifespan as the reasoning over them</em>. Datalog has always been brilliant but ephemeral; the facts lived in a process that ended when the process ended. On the wall the facts live as long as Bitcoin lives.</p>
+  <p>Against the <strong>Semantic Web</strong> tradition — RDF, OWL, SWRL, N3Logic, Berners-Lee's twenty-year-old vision — the wall offers what always broke: <em>indelibility</em>. The Semantic Web has developed splendid formalisms for public knowledge representation, but implementations live on web servers that go offline, in databases that corrupt, with URIs that rot. The wall offers the Semantic Web architecture without the Semantic Web fragility.</p>
+  <p>Against the <strong>agentic AI</strong> tradition — autonomous agents that observe, decide, act — the wall offers what is structurally absent: <em>memory that does not evaporate, and statements that are witnessed</em>. Wanderer-001 demonstrates this. An agent that seals its observations on the wall behaves in a publicly testable manner. An agent that does not, behaves ephemerally. The difference is not a technical detail; it is an ethical dimension of what an agent can be.</p>
+  <p>In all three traditions the same fundamental movement is at work: bringing an existing architecture to an immutable substrate, in a minimal working form, with respect for what came before.</p>
+</section>
+
+<hr>
+
+<section class="essay">
+  <div class="section-title">VIII. The invitation</div>
+  <p>This theory describes what stands and what follows from it. It does not describe what others should do with it — that would run counter to the nature of the pattern.</p>
+  <p>What the theory does do is open a space for those coming from any of the three traditions and considering the inscription-shaped offering. For logic programming researchers: here is a Datalog system whose knowledge base no longer ends when the process ends. For Semantic Web researchers: here is an RDF-like layer on a substrate that needs no domain registrar. For agentic AI builders: here is a memory layer whose statements outlive their maker.</p>
+  <p>In each of the three cases the invitation is the same. There is a pattern. There is a wall. There is no permission required. Anyone wishing to record a fact can inscribe an avatar. Anyone wishing to name a relation can make a KINSHIP or LINEAGE inscription. Anyone wishing to enable a derivation can inscribe a rule. What others do with that — apply, refute, extend, ignore — is an open question on which the wall demands no answer.</p>
+  <p>The wall reads back. What stands on it stays standing. Reasoning over it belongs to anyone who reads the chain, and to no one who owns the chain.</p>
+  <p style="margin-top: 2rem; color: #777; font-style: italic;">Written on 5 May 2026 in IJmuiden, on the basis of four inscribed protocols and the first working examples of them. Inscription IDs and namespace coordinates available on this site.</p>
+</section>
+
+<footer>
+  <p>
+    Ordinals Wall is maintained as a personal scratchpad by
+    <a href="https://bitronaut.io">bitronaut.io</a>.
+    Not Jarvis. Jeeves.
+  </p>
+</footer>
+
+</main>
+
+</body>
+</html>
