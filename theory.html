@@ -223,6 +223,19 @@
 <section class="essay">
   <div class="section-title">II. The four layers, formally held</div>
   <p>PACT is the ontological foundation. It defines four primitives — <strong>namespace</strong>, <strong>world</strong>, <strong>avatar</strong>, <strong>transition</strong> — corresponding respectively to a namespace, a class, an instance, and a method in object-oriented terms, or to a package, type, instance, and function in functional terms. Beneath the ontology lies the satoshi as identity anchor; above it lie the rules derivable from Bitcoin's own BIPs. PACT does not formalise a new ontology; it brings an existing object-oriented discipline to an immutable substrate.</p>
+
+  <section class="essay" id="admissible-projection" aria-labelledby="admissible-projection-title">
+    <div class="section-title" id="admissible-projection-title">Admissible Projection Across Substrates</div>
+    <p>A substrate record is PACT-readable when it admits a bounded projection into the carrier <code>namespace &gt; world &gt; avatar &gt; transition</code> without inventing missing structure. The projection must preserve the declared carrier fields and the source reference from which they were read.</p>
+    <p>If the record also asserts a UPL judgment or decision receipt, its declared boundary, witnesses, status, and action must be preserved as part of that projection. Projection may preserve such fields, but it may not manufacture them.</p>
+    <p>What transfers across substrates is only PACT readability under the declared projection. Substrate-specific properties do not transfer. Bitcoin permanence does not transfer to Hanze events. Hanze replayability does not transfer to Bitcoin inscriptions. A reader may compare records across substrates at the carrier level while keeping permanence, replay, ordering, and other substrate-specific properties inside their own boundary.</p>
+    <pre>admissible_projection(s) =&gt; readable_in_PACT(s)
+readable_in_PACT(s) -/-&gt; transfer(substrate_properties)
+UPL_adjudicable(s) requires declared_boundary(s)
+                          and declared_witnesses(s)
+                          and declared_status(s)</pre>
+  </section>
+
   <p>KINSHIP is a relation protocol. A KINSHIP inscription declares a symmetric kinship between two or more avatars. The semantics are deliberately low: KINSHIP does not state <em>what</em> the avatars share, only <em>that</em> they stand in a community of kin. The interpretation of that kinship is left to rules or to the reader.</p>
   <p>LINEAGE is a recognition protocol. A LINEAGE inscription acknowledges an earlier source, a mentor, a precedent. Unlike KINSHIP, LINEAGE is asymmetric — A acknowledges B, not necessarily the reverse. LINEAGE formalises intellectual debt and lineage in a form that cannot be erased.</p>
   <p>RULES is the inference protocol. A RULE inscription contains a logical statement in IF-THEN form with variables and predicates. The current first rule reads: <em>IF kinship(A,B) AND avatar(A) AND avatar(B) THEN related(A,B)</em>. This syntax is pure Datalog. RULES thereby inherits the properties of half a century of research into declarative logic programming — termination in PTIME for non-recursive rules, semi-naive evaluation for recursive ones, model-theoretic semantics with unambiguous fixpoints.</p>
